@@ -1,0 +1,336 @@
+/**
+ * Troubleshooting Section Styles
+ * Makes problem-solving content visually distinctive
+ */
+
+/* Problem Grid on Index Page */
+.problem-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.problem-grid > div {
+  background: linear-gradient(135deg, #fff5f5 0%, #fed7d7 100%);
+  border-left: 4px solid #e53e3e;
+  padding: 1.5rem;
+  border-radius: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.problem-grid > div:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(229, 62, 62, 0.2);
+}
+
+.problem-grid h3 {
+  margin-top: 0;
+  color: #c53030;
+  font-size: 1.1rem;
+  border: none;
+  padding: 0;
+}
+
+.problem-grid strong {
+  color: #742a2a;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.problem-grid a {
+  color: #c53030;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 0.5rem;
+}
+
+.problem-grid a:hover {
+  text-decoration: underline;
+  color: #9b2c2c;
+}
+
+/* Status Icons in Problem Descriptions */
+.problem-grid h3::before {
+  margin-right: 0.5rem;
+}
+
+/* Diagnostic Tables */
+article table {
+  font-size: 0.9rem;
+}
+
+article table th {
+  background: linear-gradient(135deg, #e6fffa 0%, #b2f5ea 100%);
+  color: #234e52;
+  font-weight: 600;
+}
+
+article table tbody tr:nth-child(even) {
+  background-color: #f7fafc;
+}
+
+article table tbody tr:hover {
+  background-color: #edf2f7;
+  transition: background-color 0.2s ease;
+}
+
+/* Error Code Badges */
+.error-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  font-family: 'Courier New', monospace;
+}
+
+.error-403 {
+  background-color: #fed7d7;
+  color: #742a2a;
+}
+
+.error-404 {
+  background-color: #feebc8;
+  color: #7c2d12;
+}
+
+.error-500 {
+  background-color: #e9d8fd;
+  color: #44337a;
+}
+
+/* Code Blocks in Troubleshooting */
+.troubleshooting-section .prism-code {
+  border-left: 4px solid #4299e1;
+  background: #f7fafc;
+}
+
+/* Solution Boxes */
+.solution-box {
+  background: linear-gradient(135deg, #e6fffa 0%, #b2f5ea 100%);
+  border-left: 4px solid #38b2ac;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+  border-radius: 8px;
+}
+
+.solution-box h3,
+.solution-box h4 {
+  color: #234e52;
+  margin-top: 0;
+  border: none;
+}
+
+/* Problem Statement Boxes */
+.problem-box {
+  background: linear-gradient(135deg, #fff5f5 0%, #fed7d7 100%);
+  border-left: 4px solid #e53e3e;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+  border-radius: 8px;
+}
+
+.problem-box h3,
+.problem-box h4 {
+  color: #742a2a;
+  margin-top: 0;
+  border: none;
+}
+
+/* Cause Boxes */
+.cause-box {
+  background: linear-gradient(135deg, #fffaf0 0%, #feebc8 100%);
+  border-left: 4px solid #dd6b20;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+  border-radius: 8px;
+}
+
+.cause-box h3,
+.cause-box h4 {
+  color: #7c2d12;
+  margin-top: 0;
+  border: none;
+}
+
+/* Diagnostic Steps */
+.diagnostic-steps {
+  counter-reset: step-counter;
+  list-style: none;
+  padding-left: 0;
+}
+
+.diagnostic-steps > li {
+  counter-increment: step-counter;
+  margin-bottom: 2rem;
+  padding-left: 3rem;
+  position: relative;
+}
+
+.diagnostic-steps > li::before {
+  content: counter(step-counter);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2rem;
+  height: 2rem;
+  background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+/* Status Indicators */
+.status-ok {
+  color: #38a169;
+  font-weight: 600;
+}
+
+.status-ok::before {
+  content: "✅ ";
+}
+
+.status-warning {
+  color: #dd6b20;
+  font-weight: 600;
+}
+
+.status-warning::before {
+  content: "⚠️ ";
+}
+
+.status-error {
+  color: #e53e3e;
+  font-weight: 600;
+}
+
+.status-error::before {
+  content: "❌ ";
+}
+
+/* Quick Check Lists */
+.quick-check {
+  background: #f7fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.quick-check h3,
+.quick-check h4 {
+  color: #2d3748;
+  margin-top: 0;
+  border: none;
+}
+
+.quick-check ul {
+  margin-bottom: 0;
+}
+
+.quick-check li {
+  margin-bottom: 0.5rem;
+}
+
+/* Code Comparison (Good vs Bad) */
+.code-comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.code-comparison > div {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.code-wrong {
+  border: 2px solid #fc8181;
+}
+
+.code-wrong::before {
+  content: "❌ Wrong";
+  display: block;
+  background: #fed7d7;
+  color: #742a2a;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+}
+
+.code-right {
+  border: 2px solid #68d391;
+}
+
+.code-right::before {
+  content: "✅ Correct";
+  display: block;
+  background: #c6f6d5;
+  color: #22543d;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+}
+
+/* Flowchart Styling */
+.mermaid {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  border: 2px solid #e2e8f0;
+  margin: 2rem 0;
+}
+
+/* Troubleshooting Sidebar Highlighting */
+.menu__link[href*="troubleshooting"] {
+  color: #c53030;
+}
+
+.menu__link[href*="troubleshooting"]:hover {
+  background-color: #fff5f5;
+  color: #742a2a;
+}
+
+.menu__link--active[href*="troubleshooting"] {
+  background-color: #fed7d7;
+  color: #742a2a;
+  border-left-color: #e53e3e;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .problem-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .code-comparison {
+    grid-template-columns: 1fr;
+  }
+  
+  .diagnostic-steps > li {
+    padding-left: 2.5rem;
+  }
+  
+  .diagnostic-steps > li::before {
+    width: 1.75rem;
+    height: 1.75rem;
+    font-size: 1rem;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .problem-grid > div,
+  .solution-box,
+  .problem-box,
+  .cause-box {
+    break-inside: avoid;
+    border: 1px solid #e2e8f0;
+    background: white !important;
+  }
+}

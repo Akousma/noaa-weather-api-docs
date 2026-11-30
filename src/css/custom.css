@@ -1,0 +1,168 @@
+/**
+ * Custom theme colors for NOAA Weather API Guide
+ */
+
+/* Import troubleshooting styles */
+@import url('./troubleshooting.css');
+
+:root {
+  /* Primary brand color - blue for weather/sky theme */
+  --ifm-color-primary: #2e5090;
+  --ifm-color-primary-dark: #294677;
+  --ifm-color-primary-darker: #264269;
+  --ifm-color-primary-darkest: #1f3757;
+  --ifm-color-primary-light: #335aa9;
+  --ifm-color-primary-lighter: #3860b7;
+  --ifm-color-primary-lightest: #4a72c9;
+  
+  /* Secondary color - weather accent */
+  --ifm-color-secondary: #4a90e2;
+  
+  /* Success/info colors */
+  --ifm-color-info: #54a3ff;
+  --ifm-color-success: #00c851;
+  --ifm-color-warning: #ff8800;
+  --ifm-color-danger: #ff4444;
+  
+  /* Typography */
+  --ifm-font-family-base: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', sans-serif;
+  --ifm-heading-font-weight: 600;
+  
+  /* Code blocks */
+  --ifm-code-font-size: 90%;
+  
+  /* Navbar */
+  --ifm-navbar-background-color: #1e3a5f;
+  --ifm-navbar-link-color: #ffffff;
+  --ifm-navbar-link-hover-color: #4a90e2;
+  
+  /* Sidebar */
+  --ifm-menu-color-background-active: #e8f4fd;
+  --ifm-menu-color-active: #2e5090;
+}
+
+/* Dark mode overrides */
+[data-theme='dark'] {
+  --ifm-color-primary: #4a90e2;
+  --ifm-navbar-background-color: #1a1a2e;
+  --ifm-background-color: #16213e;
+  --ifm-background-surface-color: #0f3460;
+}
+
+/* Custom navbar styling */
+.navbar {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  background: linear-gradient(135deg, #1e3a5f 0%, #2e5090 100%);
+}
+
+.navbar__title {
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+/* Hero section on homepage */
+.hero {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 4rem 0;
+  text-align: center;
+}
+
+/* Code blocks */
+.prism-code {
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+/* Tables */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.5rem 0;
+}
+
+table thead {
+  background: linear-gradient(135deg, #e8f4fd 0%, #d4e9f7 100%);
+}
+
+table th {
+  font-weight: 600;
+  color: #2e5090;
+  padding: 12px;
+}
+
+table td {
+  padding: 10px 12px;
+}
+
+table tr:hover {
+  background-color: #f8fbfd;
+}
+
+/* Admonitions (:::tip, :::warning, etc.) */
+.admonition {
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Links */
+a {
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Sidebar improvements */
+.menu__link {
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.menu__link:hover {
+  background-color: #f0f7ff;
+}
+
+.menu__link--active {
+  font-weight: 600;
+  border-left: 3px solid var(--ifm-color-primary);
+  padding-left: calc(var(--ifm-menu-link-padding-horizontal) - 3px);
+}
+
+/* Headers with decorative underline */
+h1 {
+  border-bottom: 3px solid #2e5090;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+h2 {
+  border-bottom: 2px solid #e0e0e0;
+  padding-bottom: 0.3rem;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  color: #2e5090;
+}
+
+/* Cards/containers */
+.card {
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Badges */
+.badge {
+  border-radius: 12px;
+  padding: 4px 10px;
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
