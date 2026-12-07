@@ -121,8 +121,10 @@ def validate_us_coordinates(lat, lon):
         return False, "Longitude out of range"
     
     # Rough U.S. bounds check
-    # Continental US + Alaska + Hawaii + territories
-    if not ((24 <= lat <= 72) and (-180 <= lon <= -65)):
+    # Continental US + Alaska + Hawaii + Puerto Rico/USVI + Pacific territories
+    in_americas = (17 <= lat <= 72) and (-180 <= lon <= -64)
+    in_pacific = (5 <= lat <= 22) and (140 <= lon <= 180)
+    if not (in_americas or in_pacific):
         return False, "Coordinates appear outside U.S. territory"
     
     return True, "Valid"
@@ -188,7 +190,7 @@ Use this test to verify your setup works:
 ```python
 def test_known_location():
     """Test with location known to work."""
-    # Kansas City, Kansas - center of US
+    # Near Lebanon, Kansas - geographic center of the contiguous US
     lat, lon = 39.7456, -97.0892
     
     response = requests.get(
@@ -328,7 +330,7 @@ print(f"Valid range: {-90 <= lat <= 90 and -180 <= lon <= 180}")
 
 ### Step 2: Test with Known Location
 ```python
-# Try Kansas City (center of US)
+# Try the center of the contiguous US (near Lebanon, Kansas)
 test_response = requests.get(
     "https://api.weather.gov/points/39.7456,-97.0892",
     headers=headers
@@ -359,6 +361,6 @@ grid_url = "https://api.weather.gov/gridpoints/RAH/73,57/forecast"
 
 ## Related Issues
 
-- [403 Forbidden](./403-forbidden) - User-Agent problems
-- [Null Values](./null-values) - Data quality issues
-- [Diagnostic Flowchart](./diagnostic-flowchart) - Full troubleshooting decision tree
+- [403 Forbidden](./forbidden.md) - User-Agent problems
+- [Null Values](./null-values.md) - Data quality issues
+- [Diagnostic Flowchart](./diagnostic-flowchart.md) - Full troubleshooting decision tree

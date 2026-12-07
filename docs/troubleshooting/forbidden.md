@@ -37,16 +37,20 @@ response = requests.get(
 
 ### JavaScript (Node.js)
 ```javascript
-const fetch = require('node-fetch');
-
+// Node.js 18+ has fetch built in, so no extra package is needed
 const headers = {
   'User-Agent': '(myweatherapp.com, contact@example.com)'
 };
 
-const response = await fetch(
-  'https://api.weather.gov/points/39.7456,-97.0892',
-  { headers }
-);
+async function main() {
+  const response = await fetch(
+    'https://api.weather.gov/points/39.7456,-97.0892',
+    { headers }
+  );
+  console.log(response.status);
+}
+
+main();
 ```
 
 ### cURL
@@ -161,6 +165,6 @@ If you're still seeing 403 errors after adding User-Agent:
 
 ## Related Issues
 
-- [404 Not Found](./404-not-found) - Location problems
-- [Slow Requests](./slow-requests) - Timeout issues
-- [Getting Started](../getting-started) - Basic setup guide
+- [404 Not Found](./not-found.md) - Location problems
+- [Slow Requests](./slow-requests.md) - Timeout issues
+- [Getting Started](../getting-started.md) - Basic setup guide

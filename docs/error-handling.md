@@ -72,8 +72,10 @@ def validate_coordinates(lat, lon):
     if not (-180 <= lon <= 180):
         raise ValueError(f"Longitude {lon} invalid (must be -180 to 180)")
     
-    # Basic check for U.S. territory
-    if not ((24 <= lat <= 72) and (-180 <= lon <= -65)):
+    # Rough check for U.S. coverage: states, Puerto Rico/USVI, and Pacific territories
+    in_americas = (17 <= lat <= 72) and (-180 <= lon <= -64)
+    in_pacific = (5 <= lat <= 22) and (140 <= lon <= 180)
+    if not (in_americas or in_pacific):
         raise ValueError("Coordinates appear to be outside U.S. territory")
     
     return True

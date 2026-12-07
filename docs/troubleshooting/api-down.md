@@ -490,6 +490,6 @@ Include:
 
 ## Related Issues
 
-- [Slow Requests](./slow-requests) - Timeout problems
-- [500 Errors](./error-handling#500-internal-server-error) - Server errors
-- [Diagnostic Flowchart](./diagnostic-flowchart) - Full troubleshooting guide
+- [Slow Requests](./slow-requests.md) - Timeout problems
+- [500 Errors](../error-handling.md#500-internal-server-error) - Server errors
+- [Diagnostic Flowchart](./diagnostic-flowchart.md) - Full troubleshooting guide

@@ -459,6 +459,6 @@ except Exception as e:
 
 ## Related Issues
 
-- [API Down](./api-down) - Service outages
-- [Error Handling](../error-handling) - Comprehensive error handling
-- [Diagnostic Flowchart](./diagnostic-flowchart) - Full troubleshooting guide
+- [API Down](./api-down.md) - Service outages
+- [Error Handling](../error-handling.md) - Comprehensive error handling
+- [Diagnostic Flowchart](./diagnostic-flowchart.md) - Full troubleshooting guide

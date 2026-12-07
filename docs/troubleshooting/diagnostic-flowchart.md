@@ -29,11 +29,11 @@ graph TD
     H --> H1[Invalid Coordinates?]
     I --> I1[API Down?]
     
-    click G "/troubleshooting/403-forbidden"
-    click H "/troubleshooting/404-not-found"
-    click I "/troubleshooting/api-down"
-    click K "/troubleshooting/slow-requests"
-    click L "/troubleshooting/null-values"
+    click G "/troubleshooting/forbidden/"
+    click H "/troubleshooting/not-found/"
+    click I "/troubleshooting/api-down/"
+    click K "/troubleshooting/slow-requests/"
+    click L "/troubleshooting/null-values/"
 ```
 
 ## Step-by-Step Diagnosis
@@ -118,11 +118,11 @@ Based on what's happening, jump to the appropriate section:
 
 | Symptom | Likely Issue | Guide |
 |---------|-------------|-------|
-| Every request returns 403 | Missing User-Agent | [403 Guide](./403-forbidden) |
-| Specific location returns 404 | Invalid coordinates | [404 Guide](./404-not-found) |
-| Requests hang or timeout | Network/timeout issue | [Timeout Guide](./slow-requests) |
-| Returns 500/503 errors | API issue | [API Down Guide](./api-down) |
-| Data has null values | Normal - need handling | [Null Values Guide](./null-values) |
+| Every request returns 403 | Missing User-Agent | [403 Guide](./forbidden.md) |
+| Specific location returns 404 | Invalid coordinates | [404 Guide](./not-found.md) |
+| Requests hang or timeout | Network/timeout issue | [Timeout Guide](./slow-requests.md) |
+| Returns 500/503 errors | API issue | [API Down Guide](./api-down.md) |
+| Data has null values | Normal - need handling | [Null Values Guide](./null-values.md) |
 | Works sometimes, fails others | Intermittent issue | See below |
 
 ---
@@ -212,7 +212,7 @@ headers = {"User-Agent": "(myapp, contact@example.com)"}
 response = requests.get(url, headers=headers)
 ```
 
-[→ Full 403 Guide](./403-forbidden)
+[→ Full 403 Guide](./forbidden.md)
 
 ---
 
@@ -231,7 +231,7 @@ if not ((24 <= lat <= 72) and (-180 <= lon <= -65)):
     print("Outside likely NOAA coverage")
 ```
 
-[→ Full 404 Guide](./404-not-found)
+[→ Full 404 Guide](./not-found.md)
 
 ---
 
@@ -245,7 +245,7 @@ if not ((24 <= lat <= 72) and (-180 <= lon <= -65)):
 response = requests.get(url, timeout=10)
 ```
 
-[→ Full Timeout Guide](./slow-requests)
+[→ Full Timeout Guide](./slow-requests.md)
 
 ---
 
@@ -262,7 +262,7 @@ else:
     print("Temperature unavailable")
 ```
 
-[→ Full Null Values Guide](./null-values)
+[→ Full Null Values Guide](./null-values.md)
 
 ---
 
@@ -275,7 +275,7 @@ else:
 2. Implement retry logic
 3. Use cached data if available
 
-[→ Full API Down Guide](./api-down)
+[→ Full API Down Guide](./api-down.md)
 
 ---
 
@@ -464,7 +464,7 @@ if __name__ == "__main__":
         run_full_diagnostic(lat, lon)
     else:
         print("Usage: python diagnose.py [lat] [lon]")
-        print("Running with default location (Kansas City)...\n")
+        print("Running with default location (center of the contiguous US)...\n")
         run_full_diagnostic()
 ```
 
@@ -485,11 +485,11 @@ If you've gone through this flowchart and still can't identify the issue:
 
 1. **Run the complete diagnostic script** above
 2. **Check the error-specific guides:**
-   - [403 Forbidden](./403-forbidden)
-   - [404 Not Found](./404-not-found)
-   - [Slow/Timeout](./slow-requests)
-   - [API Down](./api-down)
-   - [Null Values](./null-values)
+   - [403 Forbidden](./forbidden.md)
+   - [404 Not Found](./not-found.md)
+   - [Slow/Timeout](./slow-requests.md)
+   - [API Down](./api-down.md)
+   - [Null Values](./null-values.md)
 
 3. **Check official resources:**
    - [NOAA Status Page](https://www.nco.ncep.noaa.gov/status/messages/)
