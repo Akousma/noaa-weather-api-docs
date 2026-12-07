@@ -34,7 +34,7 @@ Quick solutions to common NOAA Weather API problems.
 
 ## 🎯 Not Sure What's Wrong?
 
-Use our [Diagnostic Flowchart](./diagnostic-flowchart) to identify your issue.
+Use our [Diagnostic Flowchart](./diagnostic-flowchart.md) to identify your issue.
 
 ## 💡 Quick Checks
 
@@ -59,19 +59,19 @@ Before diving into troubleshooting, verify these basics:
 
 | Error Message | Likely Cause | Solution |
 |---------------|--------------|----------|
-| "Unexpected Problem" | Missing User-Agent | [Add User-Agent](./forbidden) |
-| "Data Unavailable" | Invalid location | [Check coordinates](./not-found) |
-| Connection timeout | Network or API issue | [Add timeout handling](./slow-requests) |
-| "Invalid coordinates" | Lat/lon out of range | [Validate inputs](./not-found#coordinate-validation) |
+| "Unexpected Problem" | Missing User-Agent | [Add User-Agent](./forbidden.md) |
+| "Data Unavailable" | Invalid location | [Check coordinates](./not-found.md) |
+| Connection timeout | Network or API issue | [Add timeout handling](./slow-requests.md) |
+| "Invalid coordinates" | Lat/lon out of range | [Validate inputs](./not-found.md#coordinate-validation) |
 
 ## 📊 By HTTP Status Code
 
 | Code | Meaning | Common Cause |
 |------|---------|--------------|
-| 403 | Forbidden | [Missing User-Agent](./forbidden) |
-| 404 | Not Found | [Invalid location](./not-found) |
-| 500 | Server Error | [Temporary API issue](./api-down) |
-| 503 | Service Unavailable | [API maintenance](./api-down) |
+| 403 | Forbidden | [Missing User-Agent](./forbidden.md) |
+| 404 | Not Found | [Invalid location](./not-found.md) |
+| 500 | Server Error | [Temporary API issue](./api-down.md) |
+| 503 | Service Unavailable | [API maintenance](./api-down.md) |
 
 ## 🛠️ Testing Your Setup
 
@@ -92,7 +92,7 @@ print(f"Success: {response.status_code == 200}")
 
 **Expected result:** Status 200, Success: True
 
-If this test fails, start with the [Diagnostic Flowchart](./diagnostic-flowchart).
+If this test fails, start with the [Diagnostic Flowchart](./diagnostic-flowchart.md).
 
 ## 🆘 Still Stuck?
 
@@ -105,6 +105,6 @@ If you've tried everything and still can't resolve your issue:
 
 ## 📚 Related Documentation
 
-- [Error Handling Guide](../error-handling) - Comprehensive error handling patterns
-- [Getting Started](../getting-started) - Basic setup instructions
-- [Making Requests](./diagnostic-flowchart/) - Request structure and parameters
+- [Error Handling Guide](../error-handling.md) - Comprehensive error handling patterns
+- [Getting Started](../getting-started.md) - Basic setup instructions
+- [Making Requests](./diagnostic-flowchart.md) - Request structure and parameters

@@ -181,15 +181,17 @@ else:
 
 ### Strategy 1: Use Forecast Data
 
-If observations are missing, fall back to forecast:
+If observations are missing, fall back to forecast. This example assumes the `get_current_conditions` and `get_forecast` helpers from the [Current Conditions](../current-conditions.md) and [Forecast](../forecast.md) guides:
 ```python
 def get_temperature_with_fallback(lat, lon):
     """Get temperature, using forecast if observation unavailable."""
     
     # Try observation first
     current = get_current_conditions(lat, lon)
-    if current and current['temperature'] is not None:
-        return current['temperature'], 'observed'
+    if current:
+        temp_c = current['properties']['temperature']['value']
+        if temp_c is not None:
+            return celsius_to_fahrenheit(temp_c), 'observed'
     
     # Fall back to forecast
     forecast = get_forecast(lat, lon)
@@ -200,7 +202,7 @@ def get_temperature_with_fallback(lat, lon):
 
 # Usage
 temp, source = get_temperature_with_fallback(lat, lon)
-if temp:
+if temp is not None:
     print(f"Temperature: {temp}°F ({source})")
 ```
 
@@ -371,6 +373,6 @@ obs.display()
 
 ## Related Issues
 
-- [404 Not Found](./404-not-found) - Location problems
-- [API Down](./api-down) - Service outages
-- [Getting Started](../getting-started) - Basic setup
+- [404 Not Found](./not-found.md) - Location problems
+- [API Down](./api-down.md) - Service outages
+- [Getting Started](../getting-started.md) - Basic setup
