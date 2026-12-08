@@ -17,8 +17,13 @@ const config = {
   baseUrl: '/',
   trailingSlash: true,
   
-  onBrokenLinks: 'warn',
-  onBrokenMarkdownLinks: 'warn',
+  onBrokenLinks: 'throw',
+
+  markdown: {
+    hooks: {
+      onBrokenMarkdownLinks: 'throw',
+    },
+  },
   
   i18n: {
     defaultLocale: 'en',

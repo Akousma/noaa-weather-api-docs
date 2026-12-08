@@ -166,10 +166,10 @@ All these endpoints use the grid system:
 
 | Endpoint | Purpose |
 |----------|---------|
-| `/gridpoints/{office}/{x},{y}/forecast` | 12-hour period forecasts |
-| `/gridpoints/{office}/{x},{y}/forecast/hourly` | Hourly forecasts |
-| `/gridpoints/{office}/{x},{y}` | Raw forecast data (temperature, precipitation, etc.) |
-| `/gridpoints/{office}/{x},{y}/stations` | Nearby weather stations |
+| `/gridpoints/{office}/{gridX},{gridY}/forecast` | 12-hour period forecasts |
+| `/gridpoints/{office}/{gridX},{gridY}/forecast/hourly` | Hourly forecasts |
+| `/gridpoints/{office}/{gridX},{gridY}` | Raw forecast data (temperature, precipitation, etc.) |
+| `/gridpoints/{office}/{gridX},{gridY}/stations` | Nearby weather stations |
 
 ## Working Example
 
@@ -225,8 +225,8 @@ The API provides two levels of detail:
 
 ### Forecast Endpoints (User-Friendly)
 ```
-/gridpoints/{office}/{x},{y}/forecast
-/gridpoints/{office}/{x},{y}/forecast/hourly
+/gridpoints/{office}/{gridX},{gridY}/forecast
+/gridpoints/{office}/{gridX},{gridY}/forecast/hourly
 ```
 
 Returns human-readable forecast periods with descriptions:
@@ -236,7 +236,7 @@ Returns human-readable forecast periods with descriptions:
 
 ### Grid Data Endpoint (Detailed)
 ```
-/gridpoints/{office}/{x},{y}
+/gridpoints/{office}/{gridX},{gridY}
 ```
 
 Returns raw numerical data:
@@ -253,7 +253,7 @@ For coastal waters, NWS also creates marine forecast grids. These work the same 
 
 Access via:
 ```
-/gridpoints/{office}/{x},{y}
+/gridpoints/{office}/{gridX},{gridY}
 ```
 
 Look for `forecastOffice` values like:
