@@ -107,4 +107,3 @@ If you've tried everything and still can't resolve your issue:
 
 - [Error Handling Guide](../error-handling.md) - Comprehensive error handling patterns
 - [Getting Started](../getting-started.md) - Basic setup instructions
-- [Making Requests](./diagnostic-flowchart.md) - Request structure and parameters
