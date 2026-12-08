@@ -14,7 +14,7 @@ The API uses standard HTTP status codes:
 |------|--------|---------|
 | 200 | OK | Request successful |
 | 400 | Bad Request | Invalid parameters |
-| 403 | Forbidden | Missing or invalid User-Agent |
+| 403 | Forbidden | Missing or empty User-Agent |
 | 404 | Not Found | Resource not found |
 | 500 | Internal Server Error | API server error |
 | 503 | Service Unavailable | Temporary API outage |
@@ -23,14 +23,15 @@ The API uses standard HTTP status codes:
 
 ### 403 Forbidden - Missing User-Agent
 
-**Error:**
-```json
-{
-  "correlationId": "abc123",
-  "title": "Unexpected Problem",
-  "type": "https://api.weather.gov/problems/UnexpectedProblem",
-  "status": 403
-}
+**Error:** an HTML page, not JSON:
+```html
+<HTML><HEAD>
+<TITLE>Access Denied</TITLE>
+</HEAD><BODY>
+<H1>Access Denied</H1>
+You don't have permission to access "http://api.weather.gov/points/39.7456,-97.0892" on this server.
+...
+</BODY></HTML>
 ```
 
 **Cause:** Missing or empty User-Agent header
@@ -290,7 +291,7 @@ class NOAAAPIClient:
                     return response.json()
                 
                 elif response.status_code == 403:
-                    raise NOAAAPIError("Invalid User-Agent header")
+                    raise NOAAAPIError("Access denied: missing or empty User-Agent header")
                 
                 elif response.status_code == 404:
                     raise NOAAAPIError("Resource not found (invalid location?)")

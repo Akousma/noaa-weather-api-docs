@@ -6,19 +6,22 @@ sidebar_position: 2
 
 ## Problem
 
-Every API request returns HTTP 403 Forbidden:
-```json
-{
-  "correlationId": "abc123",
-  "title": "Unexpected Problem",
-  "type": "https://api.weather.gov/problems/UnexpectedProblem",
-  "status": 403
-}
+Every API request returns HTTP 403 Forbidden with an HTML "Access Denied" page instead of JSON:
+```html
+<HTML><HEAD>
+<TITLE>Access Denied</TITLE>
+</HEAD><BODY>
+<H1>Access Denied</H1>
+You don't have permission to access "http://api.weather.gov/points/39.7456,-97.0892" on this server.
+...
+</BODY></HTML>
 ```
 
 ## Cause
 
-The NOAA API requires a User-Agent header identifying your application. Requests without this header are rejected with 403.
+The NOAA API requires a User-Agent header identifying your application. Requests without this header, or with an empty one, are rejected with 403.
+
+The value itself isn't validated: any non-empty string is accepted.
 
 ## ✅ Solution
 
@@ -70,12 +73,19 @@ The User-Agent should identify your application:
 MyCompany WeatherBot/2.0 (contact@company.com)
 ```
 
-**Bad examples:**
+**Rejected with 403:**
 ```
-Mozilla/5.0...  (don't pretend to be a browser)
-Python-urllib/3.8  (too generic)
+(no User-Agent header)
 (empty string)
 ```
+
+**Accepted, but not recommended:**
+```
+Mozilla/5.0...  (pretends to be a browser)
+Python-urllib/3.8  (a library default that doesn't identify your app)
+```
+
+These work, but they don't tell NOAA who you are. A unique value with contact details lets NOAA reach you, and is less likely to be affected if NOAA blocks traffic during a security event.
 
 ## Common Mistakes
 
@@ -85,7 +95,7 @@ Python-urllib/3.8  (too generic)
 response = requests.get(url)
 
 # ✅ CORRECT
-response = requests.get(url, headers={"User-Agent": "(app, email)"})
+response = requests.get(url, headers={"User-Agent": "(myweatherapp.com, contact@example.com)"})
 ```
 
 ### 2. Typo in Header Name
@@ -115,7 +125,7 @@ Run this test to verify your User-Agent is working:
 import requests
 
 def test_user_agent():
-    headers = {"User-Agent": "(test, test@example.com)"}
+    headers = {"User-Agent": "(myweatherapp.com, contact@example.com)"}
     
     try:
         response = requests.get(

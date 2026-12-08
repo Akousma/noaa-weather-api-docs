@@ -147,7 +147,7 @@ https://api.weather.gov
 **User-Agent Required:**
 The API requires a User-Agent header identifying your application:
 ```
-User-Agent: (myweatherapp.com, contact@myweatherapp.com)
+User-Agent: (myweatherapp.com, contact@example.com)
 ```
 
 **Rate Limiting:**

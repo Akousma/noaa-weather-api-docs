@@ -195,7 +195,7 @@ def test_known_location():
     
     response = requests.get(
         f"https://api.weather.gov/points/{lat},{lon}",
-        headers={"User-Agent": "(test, test@example.com)"},
+        headers={"User-Agent": "(myweatherapp.com, contact@example.com)"},
         timeout=10
     )
     
@@ -300,7 +300,7 @@ def geocode_address(address):
         "limit": 1
     }
     headers = {
-        "User-Agent": "(myapp, contact@example.com)"
+        "User-Agent": "(myweatherapp.com, contact@example.com)"
     }
     
     response = requests.get(url, params=params, headers=headers)

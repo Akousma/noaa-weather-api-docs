@@ -16,7 +16,7 @@ However, you **must** include a User-Agent header identifying your application.
 
 Every request must include a User-Agent that identifies your application:
 ```
-User-Agent: (myweatherapp.com, contact@myweatherapp.com)
+User-Agent: (myweatherapp.com, contact@example.com)
 ```
 
 **Why?** This helps NOAA:
@@ -29,7 +29,7 @@ User-Agent: (myweatherapp.com, contact@myweatherapp.com)
 User-Agent: (your-website.com, your-email@example.com)
 ```
 
-You can use any unique string, but including contact information is recommended.
+The API only checks that the header is present and not empty, so any string works. A unique one that includes contact information is recommended.
 
 ## The Two-Step Process
 
@@ -312,11 +312,11 @@ def cache_grid(lat, lon, data):
 
 ### 403 Forbidden
 
-**Cause:** Missing or invalid User-Agent header
+**Cause:** Missing or empty User-Agent header
 
 **Solution:** Make sure every request includes a User-Agent header:
 ```python
-headers = {"User-Agent": "(myapp.com, me@example.com)"}
+headers = {"User-Agent": "(myweatherapp.com, contact@example.com)"}
 ```
 
 ### 404 Not Found
