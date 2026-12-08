@@ -6,6 +6,10 @@ sidebar_position: 3
 
 Learn how the National Weather Service organizes forecast data and why the grid system matters.
 
+:::note
+Every request needs a `User-Agent` header, or the API rejects it with 403 Forbidden. The examples on this page include one; see [Getting Started](./getting-started.md#required-user-agent-header) for the format.
+:::
+
 ## Why Grids?
 
 The NWS doesn't create separate forecasts for every city or address. Instead:
@@ -63,7 +67,7 @@ https://api.weather.gov/gridpoints/RAH/73,57/forecast
 
 You never need to calculate grid coordinates manually. The `/points` endpoint does this for you:
 ```bash
-curl -H "User-Agent: (myapp.com, me@example.com)" \
+curl -H "User-Agent: (myweatherapp.com, contact@example.com)" \
   "https://api.weather.gov/points/35.9940,-78.8986"
 ```
 

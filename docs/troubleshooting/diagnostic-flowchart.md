@@ -64,7 +64,7 @@ def basic_diagnostic():
     
     # Test 2: Is User-Agent set?
     print("\n2. Testing User-Agent header...")
-    headers = {"User-Agent": "(test, test@example.com)"}
+    headers = {"User-Agent": "(myweatherapp.com, contact@example.com)"}
     try:
         response = requests.get(
             "https://api.weather.gov/points/39.7456,-97.0892",
@@ -135,7 +135,7 @@ def diagnose_intermittent():
     """Diagnose intermittent issues."""
     import time
     
-    headers = {"User-Agent": "(diagnostic, test@example.com)"}
+    headers = {"User-Agent": "(myweatherapp.com, contact@example.com)"}
     url = "https://api.weather.gov/points/39.7456,-97.0892"
     
     results = {"success": 0, "403": 0, "404": 0, "500": 0, "timeout": 0}
@@ -204,11 +204,11 @@ diagnose_intermittent()
 
 ### "Request fails immediately with 403"
 
-**Diagnosis:** Missing or invalid User-Agent header
+**Diagnosis:** Missing or empty User-Agent header
 
 **Fix:**
 ```python
-headers = {"User-Agent": "(myapp, contact@example.com)"}
+headers = {"User-Agent": "(myweatherapp.com, contact@example.com)"}
 response = requests.get(url, headers=headers)
 ```
 
@@ -325,7 +325,7 @@ def run_full_diagnostic(lat=39.7456, lon=-97.0892):
     print("NOAA API Complete Diagnostic")
     print("="*60)
     
-    headers = {"User-Agent": "(diagnostic, test@example.com)"}
+    headers = {"User-Agent": "(myweatherapp.com, contact@example.com)"}
     
     # Test 1: Network connectivity
     print("\n[1/7] Testing network connectivity...")

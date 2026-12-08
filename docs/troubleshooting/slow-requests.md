@@ -177,7 +177,7 @@ import requests
 
 # Create a session for connection pooling
 session = requests.Session()
-session.headers.update({"User-Agent": "(myapp, contact@example.com)"})
+session.headers.update({"User-Agent": "(myweatherapp.com, contact@example.com)"})
 
 def get_weather_pooled(lat, lon):
     """Use session for connection reuse."""
@@ -246,7 +246,7 @@ import aiohttp
 async def get_weather_async(session, lat, lon):
     """Get weather asynchronously."""
     url = f"https://api.weather.gov/points/{lat},{lon}"
-    headers = {"User-Agent": "(myapp, contact@example.com)"}
+    headers = {"User-Agent": "(myweatherapp.com, contact@example.com)"}
     
     try:
         async with session.get(url, headers=headers, timeout=10) as response:
@@ -289,7 +289,7 @@ import requests
 
 def diagnose_speed():
     """Diagnose connection speed issues."""
-    headers = {"User-Agent": "(test, test@example.com)"}
+    headers = {"User-Agent": "(myweatherapp.com, contact@example.com)"}
     url = "https://api.weather.gov/points/39.7456,-97.0892"
     
     print("Testing connection speed...\n")
@@ -323,7 +323,7 @@ diagnose_speed()
 ```python
 def find_optimal_timeout():
     """Find minimum working timeout."""
-    headers = {"User-Agent": "(test, test@example.com)"}
+    headers = {"User-Agent": "(myweatherapp.com, contact@example.com)"}
     url = "https://api.weather.gov/points/39.7456,-97.0892"
     
     timeouts = [1, 3, 5, 10, 15, 30]
@@ -353,7 +353,7 @@ find_optimal_timeout()
 ```python
 def check_rate_limit():
     """Check if being rate limited."""
-    headers = {"User-Agent": "(test, test@example.com)"}
+    headers = {"User-Agent": "(myweatherapp.com, contact@example.com)"}
     url = "https://api.weather.gov/points/39.7456,-97.0892"
     
     print("Making 10 rapid requests...\n")

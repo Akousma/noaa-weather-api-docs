@@ -6,6 +6,10 @@ sidebar_position: 6
 
 Get weather watches, warnings, and advisories issued by the National Weather Service.
 
+:::note
+Every request needs a `User-Agent` header, or the API rejects it with 403 Forbidden. The examples on this page include one; see [Getting Started](./getting-started.md#required-user-agent-header) for the format.
+:::
+
 ## Overview
 
 The NOAA API provides access to active weather alerts including:
@@ -28,7 +32,7 @@ GET /alerts/active
 
 Example:
 ```bash
-curl -H "User-Agent: (myapp.com, me@example.com)" \
+curl -H "User-Agent: (myweatherapp.com, contact@example.com)" \
   "https://api.weather.gov/alerts/active"
 ```
 
@@ -41,7 +45,7 @@ GET /alerts/active?area={state}
 
 Example (Kansas):
 ```bash
-curl -H "User-Agent: (myapp.com, me@example.com)" \
+curl -H "User-Agent: (myweatherapp.com, contact@example.com)" \
   "https://api.weather.gov/alerts/active?area=KS"
 ```
 
@@ -56,7 +60,7 @@ GET /alerts/active?point={lat},{lon}
 
 Example:
 ```bash
-curl -H "User-Agent: (myapp.com, me@example.com)" \
+curl -H "User-Agent: (myweatherapp.com, contact@example.com)" \
   "https://api.weather.gov/alerts/active?point=35.9940,-78.8986"
 ```
 
@@ -69,7 +73,7 @@ GET /alerts/active?zone={zoneId}
 
 Example:
 ```bash
-curl -H "User-Agent: (myapp.com, me@example.com)" \
+curl -H "User-Agent: (myweatherapp.com, contact@example.com)" \
   "https://api.weather.gov/alerts/active?zone=NCZ041"
 ```
 
@@ -358,11 +362,11 @@ This returns all alerts issued in the past week, including expired ones.
 Combine filters to narrow results:
 ```bash
 # Severe alerts in Kansas
-curl -H "User-Agent: (myapp.com, me@example.com)" \
+curl -H "User-Agent: (myweatherapp.com, contact@example.com)" \
   "https://api.weather.gov/alerts/active?area=KS&severity=Severe"
 
 # Alerts for multiple states
-curl -H "User-Agent: (myapp.com, me@example.com)" \
+curl -H "User-Agent: (myweatherapp.com, contact@example.com)" \
   "https://api.weather.gov/alerts/active?area=NC,SC,VA"
 ```
 

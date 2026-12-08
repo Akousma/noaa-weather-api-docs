@@ -6,6 +6,10 @@ sidebar_position: 7
 
 Full working examples you can use in your applications.
 
+:::note
+Every request needs a `User-Agent` header, or the API rejects it with 403 Forbidden. The examples on this page include one; see [Getting Started](./getting-started.md#required-user-agent-header) for the format.
+:::
+
 ## Python: Complete Weather App
 
 A comprehensive example showing forecast, current conditions, and alerts:

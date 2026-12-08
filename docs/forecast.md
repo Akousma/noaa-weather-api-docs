@@ -6,6 +6,10 @@ sidebar_position: 4
 
 Get 7-day weather forecasts with 12-hour periods or hourly intervals.
 
+:::note
+Every request needs a `User-Agent` header, or the API rejects it with 403 Forbidden. The examples on this page include one; see [Getting Started](./getting-started.md#required-user-agent-header) for the format.
+:::
+
 ## Overview
 
 The NOAA API provides forecasts in two formats:
@@ -26,7 +30,7 @@ GET /gridpoints/{office}/{gridX},{gridY}/forecast
 
 Don't construct this URL manually. Get it from `/points`:
 ```bash
-curl -H "User-Agent: (myapp.com, me@example.com)" \
+curl -H "User-Agent: (myweatherapp.com, contact@example.com)" \
   "https://api.weather.gov/points/35.9940,-78.8986"
 ```
 
@@ -41,7 +45,7 @@ Response includes:
 
 ### Example Request
 ```bash
-curl -H "User-Agent: (myapp.com, me@example.com)" \
+curl -H "User-Agent: (myweatherapp.com, contact@example.com)" \
   "https://api.weather.gov/gridpoints/RAH/73,57/forecast"
 ```
 
@@ -138,7 +142,7 @@ From `/points` response:
 
 ### Example Request
 ```bash
-curl -H "User-Agent: (myapp.com, me@example.com)" \
+curl -H "User-Agent: (myweatherapp.com, contact@example.com)" \
   "https://api.weather.gov/gridpoints/RAH/73,57/forecast/hourly"
 ```
 

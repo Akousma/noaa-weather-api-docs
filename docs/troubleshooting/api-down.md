@@ -19,7 +19,7 @@ def check_api_status():
     try:
         response = requests.get(
             "https://api.weather.gov/points/39.7456,-97.0892",
-            headers={"User-Agent": "(test, test@example.com)"},
+            headers={"User-Agent": "(myweatherapp.com, contact@example.com)"},
             timeout=10
         )
         
@@ -137,7 +137,7 @@ def monitor_api(check_interval=60, duration_minutes=60):
         check_interval: Seconds between checks (default 60)
         duration_minutes: How long to monitor (default 60)
     """
-    headers = {"User-Agent": "(monitor, monitor@example.com)"}
+    headers = {"User-Agent": "(myweatherapp.com, contact@example.com)"}
     url = "https://api.weather.gov/points/39.7456,-97.0892"
     
     end_time = time.time() + (duration_minutes * 60)
@@ -200,7 +200,7 @@ from datetime import datetime
 
 def check_api():
     """Check API and exit with appropriate code."""
-    headers = {"User-Agent": "(uptime-check, admin@example.com)"}
+    headers = {"User-Agent": "(myweatherapp.com, contact@example.com)"}
     url = "https://api.weather.gov/points/39.7456,-97.0892"
     
     try:
@@ -317,7 +317,7 @@ class CachedWeatherAPI:
     def __init__(self, cache_dir="weather_cache"):
         self.cache_dir = Path(cache_dir)
         self.cache_dir.mkdir(exist_ok=True)
-        self.headers = {"User-Agent": "(cached-app, contact@example.com)"}
+        self.headers = {"User-Agent": "(myweatherapp.com, contact@example.com)"}
     
     def _cache_path(self, lat, lon, endpoint):
         """Get cache file path."""

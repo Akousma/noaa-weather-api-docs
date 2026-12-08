@@ -6,6 +6,10 @@ sidebar_position: 5
 
 Get real-time weather observations from nearby weather stations.
 
+:::note
+Every request needs a `User-Agent` header, or the API rejects it with 403 Forbidden. The examples on this page include one; see [Getting Started](./getting-started.md#required-user-agent-header) for the format.
+:::
+
 ## Overview
 
 Current conditions come from actual weather stations (airports, NOAA facilities, etc.) that report observations every hour or more frequently.
@@ -20,7 +24,7 @@ You can't get observations directly from coordinates. You must first find nearby
 
 The `/points` endpoint includes a link to nearby stations:
 ```bash
-curl -H "User-Agent: (myapp.com, me@example.com)" \
+curl -H "User-Agent: (myweatherapp.com, contact@example.com)" \
   "https://api.weather.gov/points/35.9940,-78.8986"
 ```
 
@@ -49,7 +53,7 @@ GET /gridpoints/{office}/{gridX},{gridY}/stations
 
 ### Example Request
 ```bash
-curl -H "User-Agent: (myapp.com, me@example.com)" \
+curl -H "User-Agent: (myweatherapp.com, contact@example.com)" \
   "https://api.weather.gov/gridpoints/RAH/73,57/stations"
 ```
 
@@ -88,7 +92,7 @@ GET /stations/{stationId}/observations/latest
 
 ### Example Request
 ```bash
-curl -H "User-Agent: (myapp.com, me@example.com)" \
+curl -H "User-Agent: (myweatherapp.com, contact@example.com)" \
   "https://api.weather.gov/stations/KRDU/observations/latest"
 ```
 
@@ -471,7 +475,7 @@ GET /stations/{stationId}
 
 ### Example
 ```bash
-curl -H "User-Agent: (myapp.com, me@example.com)" \
+curl -H "User-Agent: (myweatherapp.com, contact@example.com)" \
   "https://api.weather.gov/stations/KRDU"
 ```
 

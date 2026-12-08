@@ -59,7 +59,7 @@ Before diving into troubleshooting, verify these basics:
 
 | Error Message | Likely Cause | Solution |
 |---------------|--------------|----------|
-| "Unexpected Problem" | Missing User-Agent | [Add User-Agent](./forbidden.md) |
+| "Access Denied" (HTML page) | Missing User-Agent | [Add User-Agent](./forbidden.md) |
 | "Data Unavailable" | Invalid location | [Check coordinates](./not-found.md) |
 | Connection timeout | Network or API issue | [Add timeout handling](./slow-requests.md) |
 | "Invalid coordinates" | Lat/lon out of range | [Validate inputs](./not-found.md#coordinate-validation) |
@@ -82,7 +82,7 @@ import requests
 # Test request
 response = requests.get(
     "https://api.weather.gov/points/39.7456,-97.0892",
-    headers={"User-Agent": "(test, test@example.com)"},
+    headers={"User-Agent": "(myweatherapp.com, contact@example.com)"},
     timeout=10
 )
 
