@@ -13,21 +13,27 @@ Quick solutions to common NOAA Weather API problems.
     <h3>🔒 403 Forbidden Error</h3>
     <strong>Symptom:</strong> Every request returns 403<br/>
     <strong>Quick Fix:</strong> Add User-Agent header<br/>
-    <a href="./forbidden">➜ Full Solution</a>
+
+[➜ Full Solution](./forbidden.md)
+
 </div>
 
 <div>
     <h3>📍 404 Not Found</h3>
     <strong>Symptom:</strong> Can't get forecast for location<br/>
     <strong>Quick Fix:</strong> Check coordinates are in U.S.<br/>
-    <a href="./not-found">➜ Full Solution</a>
+
+[➜ Full Solution](./not-found.md)
+
 </div>
 
 <div>
     <h3>❌ Null/Missing Values</h3>
     <strong>Symptom:</strong> Temperature or other data is null<br/>
     <strong>Quick Fix:</strong> Check quality control flags<br/>
-    <a href="./null-values">➜ Full Solution</a>
+
+[➜ Full Solution](./null-values.md)
+
 </div>
 
 </div>

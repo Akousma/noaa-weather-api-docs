@@ -40,8 +40,9 @@ Response includes:
 ### Method 2: Direct Station Lookup
 
 If you know the station ID (e.g., KRDU for Raleigh-Durham airport):
-```
-https://api.weather.gov/stations/KRDU
+```bash
+curl -H "User-Agent: (myweatherapp.com, contact@example.com)" \
+  "https://api.weather.gov/stations/KRDU"
 ```
 
 ## Get List of Nearby Stations
