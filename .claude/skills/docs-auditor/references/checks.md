@@ -52,6 +52,9 @@ When unsure, use the lower severity and say why.
   the spec doesn't have is **Style**. If the spec lists the path with no
   parameters, a query parameter on it is not in the spec: report it rather
   than listing it under "Not verified".
+  URLs that serve as identifiers, such as the `type` in an error response
+  (`https://api.weather.gov/problems/DataUnavailable`), are not endpoints:
+  don't check them.
 - A request to the bare API base URL in site-config.md, with no path (such
   as `https://api.weather.gov` or `https://api.weather.gov/`), is a
   connectivity check, not an endpoint. Don't report it, and don't list it
