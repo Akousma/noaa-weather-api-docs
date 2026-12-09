@@ -52,6 +52,10 @@ When unsure, use the lower severity and say why.
   the spec doesn't have is **Style**. If the spec lists the path with no
   parameters, a query parameter on it is not in the spec: report it rather
   than listing it under "Not verified".
+- A request to the bare API base URL in site-config.md, with no path (such
+  as `https://api.weather.gov` or `https://api.weather.gov/`), is a
+  connectivity check, not an endpoint. Don't report it, and don't list it
+  under "Not verified".
 - The spec is about 120 KB of JSON on a single line, too large to read in
   one fetch: the end, where `components.parameters` defines the parameter
   names, gets cut off. Line-based search doesn't help either. Look things up
