@@ -218,8 +218,8 @@ Quick check if coordinates are likely in coverage:
 def check_likely_coverage(lat, lon):
     """Quick check if coordinates likely in NOAA coverage."""
     
-    # Continental US
-    if (25 <= lat <= 49) and (-125 <= lon <= -66):
+    # Continental US (24°N reaches the Florida Keys)
+    if (24 <= lat <= 49) and (-125 <= lon <= -66):
         return True, "Continental US"
     
     # Alaska
