@@ -226,8 +226,10 @@ response = requests.get(url, headers=headers)
 if not (-90 <= lat <= 90 and -180 <= lon <= 180):
     print("Invalid coordinate range")
 
-# Check if in U.S.
-if not ((24 <= lat <= 72) and (-180 <= lon <= -65)):
+# Check if in U.S. (including Alaska, Hawaii and the territories)
+in_americas = (17 <= lat <= 72) and (-180 <= lon <= -64)
+in_pacific = (5 <= lat <= 22) and (140 <= lon <= 180)
+if not (in_americas or in_pacific):
     print("Outside likely NOAA coverage")
 ```
 
@@ -378,7 +380,9 @@ def run_full_diagnostic(lat=39.7456, lon=-97.0892):
         print(f"      ❌ Coordinates out of range")
         return
     
-    if (24 <= lat <= 72) and (-180 <= lon <= -65):
+    in_americas = (17 <= lat <= 72) and (-180 <= lon <= -64)
+    in_pacific = (5 <= lat <= 22) and (140 <= lon <= 180)
+    if in_americas or in_pacific:
         print(f"      ✅ Coordinates in U.S. territory (likely)")
     else:
         print(f"      ⚠️  Coordinates may be outside NOAA coverage")
