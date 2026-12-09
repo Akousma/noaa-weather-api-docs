@@ -2,7 +2,14 @@
 sidebar_position: 5
 ---
 
+import UserAgentNote from '../_user-agent-note.mdx';
+import PythonSession from '../_python-session.mdx';
+
 # Is the API Down?
+
+<UserAgentNote />
+
+<PythonSession />
 
 ## Quick Check
 
@@ -266,12 +273,12 @@ if not check_network():
 ```python
 import time
 
-def request_with_retry(url, headers, max_retries=3, backoff=2):
+def request_with_retry(url, max_retries=3, backoff=2):
     """Make request with exponential backoff retry."""
     
     for attempt in range(max_retries):
         try:
-            response = requests.get(url, headers=headers, timeout=10)
+            response = session.get(url, timeout=10)
             
             if response.status_code == 200:
                 return response
@@ -299,7 +306,7 @@ def request_with_retry(url, headers, max_retries=3, backoff=2):
 
 # Usage
 try:
-    response = request_with_retry(url, headers)
+    response = request_with_retry(url)
     data = response.json()
 except Exception as e:
     print(f"Request failed after retries: {e}")

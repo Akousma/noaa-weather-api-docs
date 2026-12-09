@@ -22,6 +22,12 @@ reports what it finds. It only reports; it never edits files.
    - Otherwise, audit local files: every .md and .mdx file in the docs folders
      site-config.md names.
    - If the user names specific files or a branch, audit only those pages.
+   - Files whose names start with `_` (such as `_user-agent-note.mdx`) are
+     partials, not pages: don't audit them on their own. When a page imports
+     one and renders it (`<UserAgentNote />`), treat the partial's content as
+     part of that page, at the line where it is rendered. Exception: a
+     relative link inside a partial resolves from the partial's own folder,
+     not the page's, so check it from there.
    - If neither local files nor the site can be reached, say so and stop.
 3. Read references/checks.md, then run each check on each page.
 4. Write the report.

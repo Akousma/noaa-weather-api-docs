@@ -79,8 +79,9 @@ When unsure, use the lower severity and say why.
   of good and bad examples; those are meant to differ.
 - A sample that passes a `headers` variable (or a session) it doesn't define
   counts as sending the User-Agent only if the same page defines it in an
-  earlier snippet or has a note saying what it holds. Otherwise report it as
-  **Style**: the reader can't tell what to pass.
+  earlier snippet or has a note saying what it holds. A partial the page
+  renders, such as `_python-session.mdx`, counts as part of the page.
+  Otherwise report it as **Style**: the reader can't tell what to pass.
 - A sample that contradicts the text around it, for example by using a
   parameter the text calls deprecated, is **Inconsistent**.
 

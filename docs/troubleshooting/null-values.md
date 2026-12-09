@@ -2,11 +2,14 @@
 sidebar_position: 4
 ---
 
+import UserAgentNote from '../_user-agent-note.mdx';
+import PythonSession from '../_python-session.mdx';
+
 # Null or Missing Values
 
-:::note
-Every request needs a `User-Agent` header, or the API rejects it with 403 Forbidden. Short snippets on this page pass it as `headers`, meaning `headers = {"User-Agent": "(myweatherapp.com, contact@example.com)"}`; see [Getting Started](../getting-started.md#required-user-agent-header) for the format.
-:::
+<UserAgentNote />
+
+<PythonSession />
 
 ## Problem
 
@@ -228,7 +231,7 @@ def get_valid_observation(stations_list):
         
         try:
             obs_url = f"https://api.weather.gov/stations/{station_id}/observations/latest"
-            response = requests.get(obs_url, headers=headers, timeout=5)
+            response = session.get(obs_url, timeout=5)
             
             if response.status_code == 200:
                 obs = response.json()['properties']
@@ -266,7 +269,7 @@ def get_recent_valid_observation(station_id, hours=3):
         'end': end_time.isoformat() + 'Z'
     }
     
-    response = requests.get(url, params=params, headers=headers)
+    response = session.get(url, params=params)
     
     if response.status_code == 200:
         observations = response.json()['features']

@@ -2,13 +2,13 @@
 sidebar_position: 6
 ---
 
+import UserAgentNote from './_user-agent-note.mdx';
+
 # Weather Alerts
 
 Get weather watches, warnings, and advisories issued by the National Weather Service.
 
-:::note
-Every request needs a `User-Agent` header, or the API rejects it with 403 Forbidden. The examples on this page include one; see [Getting Started](./getting-started.md#required-user-agent-header) for the format.
-:::
+<UserAgentNote />
 
 ## Overview
 
