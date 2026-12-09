@@ -93,6 +93,10 @@ When unsure, use the lower severity and say why.
 - Every `:::note`, `:::tip`, `:::info`, `:::warning`, or `:::danger` must
   have a closing `:::`. **Broken.**
 - Every MDX component must be closed. **Broken.**
+- A code block in a language the site renders specially must have that
+  support enabled in docusaurus.config.js. For example, a ```` ```mermaid ````
+  block needs `markdown.mermaid: true` and the `@docusaurus/theme-mermaid`
+  theme; without them it shows as raw text. **Broken.**
 - Live mode: these can't be checked directly, because unclosed MDX usually
   stops the site from building. Report any literal `:::` text that appears
   on a rendered page, which means an admonition didn't render. **Broken.**
