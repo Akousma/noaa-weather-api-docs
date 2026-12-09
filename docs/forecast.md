@@ -18,9 +18,9 @@ Get 7-day weather forecasts with 12-hour periods or hourly intervals.
 The NOAA API provides forecasts in two formats:
 
 1. **12-hour periods** - Standard forecast (Today, Tonight, Tomorrow, etc.)
-2. **Hourly** - Hour-by-hour forecast for next 7 days
+2. **Hourly** - Hour-by-hour forecast for the next 6-7 days (~156 hours)
 
-Both cover approximately 7 days into the future and are updated several times daily by NWS forecasters.
+Both cover about a week into the future and are updated several times daily by NWS forecasters.
 
 ## Forecast Periods (12-Hour)
 
@@ -164,6 +164,10 @@ Similar to 12-hour forecast, but with ~156 periods (one per hour for 6-7 days):
         "isDaytime": true,
         "temperature": 66,
         "temperatureUnit": "F",
+        "probabilityOfPrecipitation": {
+          "unitCode": "wmoUnit:percent",
+          "value": 20
+        },
         "windSpeed": "7 mph",
         "windDirection": "S",
         "shortForecast": "Partly Sunny",

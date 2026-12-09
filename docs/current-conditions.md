@@ -293,13 +293,19 @@ def get_formatted_conditions(lat, lon):
     
     # Extract and convert values
     temp_c = props['temperature']['value']
-    temp_f = celsius_to_fahrenheit(temp_c) if temp_c else None
+    temp_f = celsius_to_fahrenheit(temp_c) if temp_c is not None else None
     
     dewpoint_c = props['dewpoint']['value']
-    dewpoint_f = celsius_to_fahrenheit(dewpoint_c) if dewpoint_c else None
+    dewpoint_f = celsius_to_fahrenheit(dewpoint_c) if dewpoint_c is not None else None
     
     wind_kmh = props['windSpeed']['value']
-    wind_mph = kmh_to_mph(wind_kmh) if wind_kmh else None
+    wind_mph = kmh_to_mph(wind_kmh) if wind_kmh is not None else None
+    
+    pressure_pa = props['barometricPressure']['value']
+    pressure_inhg = pressure_pa / 3386.39 if pressure_pa is not None else None
+    
+    visibility_m = props['visibility']['value']
+    visibility_mi = visibility_m * 0.000621371 if visibility_m is not None else None
     
     wind_dir = props['windDirection']['value']
     
@@ -318,19 +324,24 @@ def get_formatted_conditions(lat, lon):
         "dewpoint": dewpoint_f,
         "wind_speed": wind_mph,
         "wind_direction": deg_to_cardinal(wind_dir),
-        "pressure": props['barometricPressure']['value'],
-        "visibility": props['visibility']['value'],
+        "pressure_inhg": pressure_inhg,
+        "visibility_miles": visibility_mi,
         "timestamp": props['timestamp']
     }
 
 # Usage
 weather = get_formatted_conditions(35.9940, -78.8986)
 
+def show(label, value, fmt, unit=""):
+    """Print a value, or N/A when the station didn't report it."""
+    print(f"{label}: {value:{fmt}}{unit}" if value is not None else f"{label}: N/A")
+
 if weather:
-    print(f"Temperature: {weather['temperature']:.1f}°F")
+    show("Temperature", weather['temperature'], ".1f", "°F")
     print(f"Conditions: {weather['conditions']}")
-    print(f"Humidity: {weather['humidity']:.0f}%")
-    print(f"Wind: {weather['wind_direction']} at {weather['wind_speed']:.0f} mph")
+    show("Humidity", weather['humidity'], ".0f", "%")
+    show(f"Wind ({weather['wind_direction']})", weather['wind_speed'], ".0f", " mph")
+    show("Pressure", weather['pressure_inhg'], ".2f", " inHg")
 ```
 
 ### JavaScript: Get Current Conditions
@@ -368,11 +379,11 @@ async function getCurrentConditions(lat, lon) {
 
 // Helper functions
 function celsiusToFahrenheit(celsius) {
-  return celsius ? (celsius * 9/5) + 32 : null;
+  return celsius != null ? (celsius * 9/5) + 32 : null;
 }
 
 function kmhToMph(kmh) {
-  return kmh ? kmh * 0.621371 : null;
+  return kmh != null ? kmh * 0.621371 : null;
 }
 
 // Usage
@@ -382,9 +393,9 @@ getCurrentConditions(35.9940, -78.8986).then(conditions => {
     const tempF = celsiusToFahrenheit(props.temperature.value);
     const windMph = kmhToMph(props.windSpeed.value);
     
-    console.log(`Temperature: ${tempF.toFixed(1)}°F`);
+    console.log(`Temperature: ${tempF != null ? tempF.toFixed(1) + '°F' : 'N/A'}`);
     console.log(`Conditions: ${props.textDescription}`);
-    console.log(`Wind: ${windMph.toFixed(0)} mph`);
+    console.log(`Wind: ${windMph != null ? windMph.toFixed(0) + ' mph' : 'N/A'}`);
   }
 });
 ```
@@ -427,7 +438,7 @@ def get_observation_history(station_id, hours=24):
     return response.json()
 
 # Usage
-history = get_observation_history("KRDU", hours=12)
+history = get_observation_history("KRDU", hours=24)
 
 if history:
     for obs in history['features']:
