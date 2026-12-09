@@ -583,6 +583,7 @@ def get_weather(lat, lon):
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
+# Flask route syntax for this app's own URL, not a NOAA endpoint
 @app.route('/alerts/<state>')
 def get_state_alerts(state):
     """Get alerts for a state."""

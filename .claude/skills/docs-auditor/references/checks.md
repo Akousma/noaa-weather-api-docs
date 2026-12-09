@@ -70,7 +70,10 @@ When unsure, use the lower severity and say why.
   Compare the structure of the path, and treat a naming difference alone as
   **Style**.
 - Required headers come from site-config.md, not the spec. A sample that
-  calls the API without a required header (such as User-Agent) is **Broken**.
+  calls the API without a required header (such as User-Agent) is **Broken**,
+  unless it leaves the header out on purpose and says so in a comment or the
+  surrounding text (for example a "wrong" example or a test that expects a
+  403). Don't report those.
 - A sample that calls the API must use the standard User-Agent value from
   site-config.md, exactly. A different value is **Inconsistent**. This
   covers every way a sample sets it: a curl `-H` flag, a headers dict, a

@@ -8,7 +8,7 @@ Quick solutions to common NOAA Weather API problems.
 
 ## 🚨 Most Common Issues
 
-<div class="problem-grid">
+<div className="problem-grid">
 <div>
     <h3>🔒 403 Forbidden Error</h3>
     <strong>Symptom:</strong> Every request returns 403<br/>

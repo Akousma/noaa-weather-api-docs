@@ -156,7 +156,7 @@ else:
 
 ### JavaScript (Node.js)
 ```javascript
-const fetch = require('node-fetch');
+// Node.js 18+ has fetch built in, so no extra package is needed
 
 const LAT = 35.9940;
 const LON = -78.8986;
