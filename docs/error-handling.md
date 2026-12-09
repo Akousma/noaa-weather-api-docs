@@ -372,10 +372,10 @@ else:
 ### 1. Always Set Timeouts
 ```python
 # Bad - can hang forever
-response = requests.get(url)
+response = requests.get(url, headers=headers)
 
 # Good - fails after 10 seconds
-response = requests.get(url, timeout=10)
+response = requests.get(url, headers=headers, timeout=10)
 ```
 
 ### 2. Log Errors Properly
