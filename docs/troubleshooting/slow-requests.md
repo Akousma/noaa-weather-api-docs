@@ -394,6 +394,7 @@ def make_api_request(url, headers):
 
 ### 2. Use Retry Logic
 ```python
+import requests
 from urllib3.util.retry import Retry
 from requests.adapters import HTTPAdapter
 
@@ -407,11 +408,12 @@ retry_strategy = Retry(
 
 adapter = HTTPAdapter(max_retries=retry_strategy)
 session = requests.Session()
+session.headers.update({"User-Agent": "(myweatherapp.com, contact@example.com)"})
 session.mount("https://", adapter)
 session.mount("http://", adapter)
 
-# Use session for all requests
-response = session.get(url, headers=headers, timeout=10)
+# Use session for all requests (User-Agent is sent automatically)
+response = session.get(url, timeout=10)
 ```
 
 ### 3. Implement Circuit Breaker
