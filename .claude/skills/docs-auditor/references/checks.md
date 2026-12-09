@@ -47,6 +47,11 @@ When unsure, use the lower severity and say why.
 - Check that every endpoint path and query parameter used in a code sample
   exists in the OpenAPI spec named in site-config.md. A path or parameter
   the spec doesn't have is **Broken**.
+- Also check API URLs that appear in sample responses or prose, such as
+  icon URLs, since readers may copy them. A path or parameter there that
+  the spec doesn't have is **Style**. If the spec lists the path with no
+  parameters, a query parameter on it is not in the spec: report it rather
+  than listing it under "Not verified".
 - The spec is about 120 KB of JSON on a single line, too large to read in
   one fetch: the end, where `components.parameters` defines the parameter
   names, gets cut off. Line-based search doesn't help either. Look things up
