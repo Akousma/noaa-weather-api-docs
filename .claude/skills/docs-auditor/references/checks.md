@@ -51,8 +51,11 @@ When unsure, use the lower severity and say why.
   one fetch: the end, where `components.parameters` defines the parameter
   names, gets cut off. Line-based search doesn't help either. Look things up
   instead of reading the file:
-  - **With a shell:** download it once to a temporary file
-    (`curl -s <spec URL> -o <tmp>/openapi.json`) and query it with jq.
+  - **With a shell:** download it once to a temporary file and query it
+    with jq. The docs-auditor agent may run only this exact command, which
+    the project's permission rules allow:
+    `curl -s -o /tmp/noaa-openapi.json https://api.weather.gov/openapi.json`.
+    For another site, use `curl -s -o <tmp file> <spec URL>`.
     Most parameters are `$ref`s, so resolve them to names:
     ```
     jq -r '.paths | keys[]' openapi.json
