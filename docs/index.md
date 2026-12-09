@@ -41,7 +41,7 @@ All data is provided by the National Weather Service, the authoritative source f
 **It's comprehensive:**
 - Covers all U.S. states and territories
 - Includes detailed forecast grids at 2.5km resolution
-- Historical alerts available
+- Alerts from the past 7 days, including expired ones
 
 ## Commercial Use
 
