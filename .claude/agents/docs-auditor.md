@@ -26,6 +26,7 @@ without asking:
 - `curl -s -o /tmp/noaa-openapi.json https://api.weather.gov/openapi.json`,
   exactly, once per audit, to download the API specification.
 
-Don't use `find`, `sed` or `awk`: they can change files. Never redirect
+To read part of a file, use Read with offset and limit, not a shell
+command. Don't use `find`, `sed` or `awk`: they can change files. Never redirect
 output into a file. Quote search patterns with single quotes, so the shell
 can't run anything inside them.
