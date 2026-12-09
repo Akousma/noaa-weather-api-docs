@@ -2,13 +2,16 @@
 sidebar_position: 5
 ---
 
+import UserAgentNote from './_user-agent-note.mdx';
+import PythonSession from './_python-session.mdx';
+
 # Current Weather Conditions
 
 Get real-time weather observations from nearby weather stations.
 
-:::note
-Every request needs a `User-Agent` header, or the API rejects it with 403 Forbidden. The examples on this page include one; see [Getting Started](./getting-started.md#required-user-agent-header) for the format.
-:::
+<UserAgentNote />
+
+<PythonSession />
 
 ## Overview
 
@@ -416,7 +419,7 @@ def get_observation_history(station_id, hours=24):
         "end": end.isoformat() + "Z"
     }
     
-    response = requests.get(url, headers=headers, params=params)
+    response = session.get(url, params=params)
     
     if response.status_code != 200:
         return None
@@ -532,19 +535,18 @@ def get_working_station(lat, lon):
     """Find nearest station with recent data."""
     
     # Get stations list
-    points_response = requests.get(
-        f"https://api.weather.gov/points/{lat},{lon}",
-        headers=headers
+    points_response = session.get(
+        f"https://api.weather.gov/points/{lat},{lon}"
     )
     stations_url = points_response.json()['properties']['observationStations']
-    stations_response = requests.get(stations_url, headers=headers)
+    stations_response = session.get(stations_url)
     stations = stations_response.json()['features']
     
     # Try each station until we find recent data
     for station in stations:
         station_id = station['properties']['stationIdentifier']
         obs_url = f"https://api.weather.gov/stations/{station_id}/observations/latest"
-        obs_response = requests.get(obs_url, headers=headers)
+        obs_response = session.get(obs_url)
         
         if obs_response.status_code == 200:
             observation = obs_response.json()

@@ -2,11 +2,14 @@
 sidebar_position: 6
 ---
 
+import UserAgentNote from '../_user-agent-note.mdx';
+import PythonSession from '../_python-session.mdx';
+
 # Slow or Timeout Errors
 
-:::note
-Every request needs a `User-Agent` header, or the API rejects it with 403 Forbidden. Short snippets on this page pass it as `headers`, meaning `headers = {"User-Agent": "(myweatherapp.com, contact@example.com)"}`; see [Getting Started](../getting-started.md#required-user-agent-header) for the format.
-:::
+<UserAgentNote />
+
+<PythonSession />
 
 ## Problem
 
@@ -27,13 +30,13 @@ requests.exceptions.ConnectTimeout: ...
 **Problem:** Request waits forever
 ```python
 # ❌ BAD - will hang indefinitely
-response = requests.get(url, headers=headers)
+response = session.get(url)
 ```
 
 **Solution:** Always set a timeout
 ```python
 # ✅ GOOD - fails after 10 seconds
-response = requests.get(url, headers=headers, timeout=10)
+response = session.get(url, timeout=10)
 ```
 
 ### 2. Timeout Too Short
@@ -41,13 +44,13 @@ response = requests.get(url, headers=headers, timeout=10)
 **Problem:** Timeout set too aggressively
 ```python
 # ❌ TOO SHORT - API needs time to respond
-response = requests.get(url, headers=headers, timeout=1)
+response = session.get(url, timeout=1)
 ```
 
 **Solution:** Use reasonable timeout (10+ seconds)
 ```python
 # ✅ GOOD - gives API reasonable time
-response = requests.get(url, headers=headers, timeout=10)
+response = session.get(url, timeout=10)
 ```
 
 ### 3. Network Issues
@@ -129,9 +132,8 @@ TIMEOUT_CONNECT = 10  # Time to establish connection
 TIMEOUT_READ = 30     # Time to read response
 
 # Use tuple for separate connect/read timeouts
-response = requests.get(
+response = session.get(
     url,
-    headers=headers,
     timeout=(TIMEOUT_CONNECT, TIMEOUT_READ)
 )
 ```
@@ -143,9 +145,8 @@ def get_weather_safe(lat, lon, timeout=10):
     
     try:
         points_url = f"https://api.weather.gov/points/{lat},{lon}"
-        response = requests.get(
+        response = session.get(
             points_url,
-            headers=headers,
             timeout=timeout
         )
         
@@ -328,7 +329,6 @@ diagnose_speed()
 ```python
 def find_optimal_timeout():
     """Find minimum working timeout."""
-    headers = {"User-Agent": "(myweatherapp.com, contact@example.com)"}
     url = "https://api.weather.gov/points/39.7456,-97.0892"
     
     timeouts = [1, 3, 5, 10, 15, 30]
@@ -336,7 +336,7 @@ def find_optimal_timeout():
     for timeout in timeouts:
         try:
             start = time.time()
-            response = requests.get(url, headers=headers, timeout=timeout)
+            response = session.get(url, timeout=timeout)
             elapsed = time.time() - start
             
             print(f"✅ Timeout {timeout}s: Success ({elapsed:.2f}s)")
@@ -358,7 +358,6 @@ find_optimal_timeout()
 ```python
 def check_rate_limit():
     """Check if being rate limited."""
-    headers = {"User-Agent": "(myweatherapp.com, contact@example.com)"}
     url = "https://api.weather.gov/points/39.7456,-97.0892"
     
     print("Making 10 rapid requests...\n")
@@ -366,7 +365,7 @@ def check_rate_limit():
     for i in range(10):
         try:
             start = time.time()
-            response = requests.get(url, headers=headers, timeout=10)
+            response = session.get(url, timeout=10)
             elapsed = time.time() - start
             
             print(f"Request {i+1}: {response.status_code} ({elapsed:.2f}s)")

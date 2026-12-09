@@ -2,9 +2,16 @@
 sidebar_position: 8
 ---
 
+import UserAgentNote from './_user-agent-note.mdx';
+import PythonSession from './_python-session.mdx';
+
 # Error Handling
 
 Learn how to handle common errors and build robust applications with the NOAA API.
+
+<UserAgentNote />
+
+<PythonSession />
 
 ## HTTP Status Codes
 
@@ -160,9 +167,8 @@ except Exception as e:
 def check_api_status():
     """Check if API is available."""
     try:
-        response = requests.get(
+        response = session.get(
             "https://api.weather.gov",
-            headers=headers,
             timeout=5
         )
         return response.status_code == 200
@@ -372,10 +378,10 @@ else:
 ### 1. Always Set Timeouts
 ```python
 # Bad - can hang forever
-response = requests.get(url, headers=headers)
+response = session.get(url)
 
 # Good - fails after 10 seconds
-response = requests.get(url, headers=headers, timeout=10)
+response = session.get(url, timeout=10)
 ```
 
 ### 2. Log Errors Properly

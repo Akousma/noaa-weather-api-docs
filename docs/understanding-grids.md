@@ -2,13 +2,13 @@
 sidebar_position: 3
 ---
 
+import UserAgentNote from './_user-agent-note.mdx';
+
 # Understanding Grids
 
 Learn how the National Weather Service organizes forecast data and why the grid system matters.
 
-:::note
-Every request needs a `User-Agent` header, or the API rejects it with 403 Forbidden. The examples on this page include one; see [Getting Started](./getting-started.md#required-user-agent-header) for the format.
-:::
+<UserAgentNote />
 
 ## Why Grids?
 

@@ -1,0 +1,10 @@
+Short Python snippets on this page use this `session`, which sends the User-Agent on every request:
+
+```python
+import requests
+
+USER_AGENT = "(myweatherapp.com, contact@example.com)"
+
+session = requests.Session()
+session.headers.update({"User-Agent": USER_AGENT})
+```

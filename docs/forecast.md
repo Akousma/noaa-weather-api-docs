@@ -2,13 +2,16 @@
 sidebar_position: 4
 ---
 
+import UserAgentNote from './_user-agent-note.mdx';
+import PythonSession from './_python-session.mdx';
+
 # Weather Forecasts
 
 Get 7-day weather forecasts with 12-hour periods or hourly intervals.
 
-:::note
-Every request needs a `User-Agent` header, or the API rejects it with 403 Forbidden. The examples on this page include one; see [Getting Started](./getting-started.md#required-user-agent-header) for the format.
-:::
+<UserAgentNote />
+
+<PythonSession />
 
 ## Overview
 
@@ -231,7 +234,7 @@ def get_hourly_forecast(lat, lon, hours=24):
     
     # Get grid information
     points_url = f"https://api.weather.gov/points/{lat},{lon}"
-    points_response = requests.get(points_url, headers=headers)
+    points_response = session.get(points_url)
     
     if points_response.status_code != 200:
         return None
@@ -240,7 +243,7 @@ def get_hourly_forecast(lat, lon, hours=24):
     forecast_url = points_response.json()['properties']['forecastHourly']
     
     # Fetch forecast
-    forecast_response = requests.get(forecast_url, headers=headers)
+    forecast_response = session.get(forecast_url)
     
     if forecast_response.status_code != 200:
         return None

@@ -2,7 +2,14 @@
 sidebar_position: 3
 ---
 
+import UserAgentNote from '../_user-agent-note.mdx';
+import PythonSession from '../_python-session.mdx';
+
 # 404 Not Found
+
+<UserAgentNote />
+
+<PythonSession />
 
 ## Problem
 
@@ -86,7 +93,7 @@ url = "https://api.weather.gov/gridpoints/RAH/999,999/forecast"
 ```python
 # ✅ Get valid grid coordinates
 points_url = f"https://api.weather.gov/points/{lat},{lon}"
-response = requests.get(points_url, headers=headers)
+response = session.get(points_url)
 forecast_url = response.json()['properties']['forecast']
 ```
 
@@ -151,7 +158,7 @@ def get_forecast_safe(lat, lon):
     points_url = f"https://api.weather.gov/points/{lat},{lon}"
     
     try:
-        response = requests.get(points_url, headers=headers, timeout=10)
+        response = session.get(points_url, timeout=10)
         
         if response.status_code == 404:
             return None, "Location not found - may be outside NOAA coverage area"
@@ -161,7 +168,7 @@ def get_forecast_safe(lat, lon):
         
         # Get forecast
         forecast_url = response.json()['properties']['forecast']
-        forecast_response = requests.get(forecast_url, headers=headers, timeout=10)
+        forecast_response = session.get(forecast_url, timeout=10)
         
         if forecast_response.status_code == 404:
             return None, "Forecast not available for this grid"
@@ -193,9 +200,8 @@ def test_known_location():
     # Near Lebanon, Kansas - geographic center of the contiguous US
     lat, lon = 39.7456, -97.0892
     
-    response = requests.get(
+    response = session.get(
         f"https://api.weather.gov/points/{lat},{lon}",
-        headers={"User-Agent": "(myweatherapp.com, contact@example.com)"},
         timeout=10
     )
     
@@ -331,9 +337,8 @@ print(f"Valid range: {-90 <= lat <= 90 and -180 <= lon <= 180}")
 ### Step 2: Test with Known Location
 ```python
 # Try the center of the contiguous US (near Lebanon, Kansas)
-test_response = requests.get(
-    "https://api.weather.gov/points/39.7456,-97.0892",
-    headers=headers
+test_response = session.get(
+    "https://api.weather.gov/points/39.7456,-97.0892"
 )
 print(f"Test status: {test_response.status_code}")
 ```
@@ -343,7 +348,7 @@ If test also fails → API or network issue
 
 ### Step 3: Check API Response
 ```python
-response = requests.get(url, headers=headers)
+response = session.get(url)
 print(f"Status: {response.status_code}")
 print(f"Body: {response.text}")
 ```

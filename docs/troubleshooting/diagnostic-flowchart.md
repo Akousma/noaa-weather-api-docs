@@ -2,13 +2,16 @@
 sidebar_position: 7
 ---
 
+import UserAgentNote from '../_user-agent-note.mdx';
+import PythonSession from '../_python-session.mdx';
+
 # Diagnostic Flowchart
 
 Use this decision tree to identify and solve your NOAA API issue.
 
-:::note
-Every request needs a `User-Agent` header, or the API rejects it with 403 Forbidden. Short snippets on this page pass it as `headers`, meaning `headers = {"User-Agent": "(myweatherapp.com, contact@example.com)"}`; see [Getting Started](../getting-started.md#required-user-agent-header) for the format.
-:::
+<UserAgentNote />
+
+<PythonSession />
 
 ## 🔍 Start Here
 ```mermaid
@@ -141,7 +144,6 @@ def diagnose_intermittent():
     """Diagnose intermittent issues."""
     import time
     
-    headers = {"User-Agent": "(myweatherapp.com, contact@example.com)"}
     url = "https://api.weather.gov/points/39.7456,-97.0892"
     
     results = {"success": 0, "403": 0, "404": 0, "500": 0, "timeout": 0}
@@ -151,7 +153,7 @@ def diagnose_intermittent():
     
     for i in range(attempts):
         try:
-            response = requests.get(url, headers=headers, timeout=10)
+            response = session.get(url, timeout=10)
             
             if response.status_code == 200:
                 results["success"] += 1
@@ -250,7 +252,7 @@ if not (in_americas or in_pacific):
 **Fix:**
 ```python
 # Add timeout (10 seconds)
-response = requests.get(url, headers=headers, timeout=10)
+response = session.get(url, timeout=10)
 ```
 
 [→ Full Timeout Guide](./slow-requests.md)

@@ -2,13 +2,13 @@
 sidebar_position: 7
 ---
 
+import UserAgentNote from './_user-agent-note.mdx';
+
 # Complete Code Examples
 
 Full working examples you can use in your applications.
 
-:::note
-Every request needs a `User-Agent` header, or the API rejects it with 403 Forbidden. The examples on this page include one; see [Getting Started](./getting-started.md#required-user-agent-header) for the format.
-:::
+<UserAgentNote />
 
 ## Python: Complete Weather App
 
