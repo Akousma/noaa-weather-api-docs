@@ -23,7 +23,13 @@ If there is no local branch by that name, use `origin/<branch>`.
      another folder. Resolve each match from the folder of the file it is
      in. Report it as Broken only if it resolves to the old path. If you
      can't tell, list it under "Not verified".
-4. If a changed file is a partial, find the pages that render it with
+4. For each deleted or renamed file, check the branch's sidebar file
+   (`git show <branch>:sidebars.js`; if there is none, find the sidebar
+   path in the branch's docusaurus.config.js). If it still lists the old
+   doc ID, report it as Broken: the site build will fail. The doc ID is the
+   `id` in the old frontmatter, or else the path under the docs folder
+   without the extension, such as `troubleshooting/index`.
+5. If a changed file is a partial, find the pages that render it with
    `git grep -l -F <file name> <branch> -- <docs>` and audit them.
-5. Check link targets against the branch's files
+6. Check link targets against the branch's files
    (`git ls-tree -r --name-only <branch> -- <docs>`).
