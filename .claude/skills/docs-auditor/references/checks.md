@@ -58,10 +58,10 @@ When unsure, use the lower severity and say why.
     For another site, use `curl -s -o <tmp file> <spec URL>`.
     Most parameters are `$ref`s, so resolve them to names:
     ```
-    jq -r '.paths | keys[]' openapi.json
+    jq -r '.paths | keys[]' /tmp/noaa-openapi.json
     jq -r --arg p "/alerts/active" '. as $s | $s.paths[$p].get.parameters[]
       | if has("$ref") then $s.components.parameters[."$ref"
-      | ltrimstr("#/components/parameters/")].name else .name end' openapi.json
+      | ltrimstr("#/components/parameters/")].name else .name end' /tmp/noaa-openapi.json
     ```
   - **Without a shell:** fetch the spec once and ask the fetch for the list
     of paths and, for each path, its parameter names. If the result says the
