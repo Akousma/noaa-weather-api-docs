@@ -165,9 +165,9 @@ The User-Agent header serves several purposes:
 If you're still seeing 403 errors after adding User-Agent:
 
 1. **Verify the header is actually being sent**
-```python
+   ```python
    print(f"Headers: {response.request.headers}")
-```
+   ```
 
 2. **Check for proxy issues** - Some proxies strip headers
 3. **Try a different User-Agent string** - Ensure it's not empty
