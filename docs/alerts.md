@@ -148,6 +148,8 @@ curl -H "User-Agent: (myweatherapp.com, contact@example.com)" \
 
 ## Alert Severity Levels
 
+An alert's `severity` is one of the levels below, or `Unknown` when the issuing office hasn't assigned one.
+
 ### Extreme
 Life-threatening situation. Examples:
 - Tornado Warning
@@ -385,11 +387,18 @@ To monitor for new alerts:
 3. **Check expiration times** to remove old alerts
 ```python
 import time
+from datetime import datetime, timezone
 
 last_alert_ids = set()
 
 while True:
     alerts = get_active_alerts(lat, lon)
+    
+    # Drop alerts that have already expired
+    now = datetime.now(timezone.utc)
+    alerts = [a for a in alerts
+              if datetime.fromisoformat(a['properties']['expires']) > now]
+    
     current_alert_ids = {a['id'] for a in alerts}
     
     # Find new alerts

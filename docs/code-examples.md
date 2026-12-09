@@ -93,7 +93,7 @@ class NOAAWeather:
         if not stations:
             raise Exception("No observation stations found")
         
-        # Get latest observation from closest station
+        # Get latest observation from the first station in the list
         station_id = stations[0]['properties']['stationIdentifier']
         obs_url = f"https://api.weather.gov/stations/{station_id}/observations/latest"
         obs_response = requests.get(obs_url, headers=headers, timeout=10)
@@ -117,10 +117,10 @@ class NOAAWeather:
             'station': station_id,
             'timestamp': obs['timestamp'],
             'description': obs['textDescription'],
-            'temperature': round(temp_f, 1) if temp_f else None,
-            'dewpoint': round(dewpoint_f, 1) if dewpoint_f else None,
+            'temperature': round(temp_f, 1) if temp_f is not None else None,
+            'dewpoint': round(dewpoint_f, 1) if dewpoint_f is not None else None,
             'humidity': obs['relativeHumidity']['value'],
-            'wind_speed': round(wind_mph, 0) if wind_mph else None,
+            'wind_speed': round(wind_mph, 0) if wind_mph is not None else None,
             'wind_direction': obs['windDirection']['value'],
             'visibility': obs['visibility']['value'],
             'pressure': obs['barometricPressure']['value']
@@ -163,7 +163,7 @@ class NOAAWeather:
         
         # Forecast
         try:
-            print("7-DAY FORECAST")
+            print("3-DAY FORECAST")
             print("-" * 60)
             forecast = self.get_forecast()
             for period in forecast[:6]:  # Show first 3 days (6 periods)

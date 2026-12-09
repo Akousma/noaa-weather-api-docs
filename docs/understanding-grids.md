@@ -260,7 +260,7 @@ Access via:
 /gridpoints/{office}/{x},{y}
 ```
 
-Look for `forecastOffice` values like:
+Look for `gridId` values (the forecast office code) like:
 - **OKX** - New York (covers Atlantic waters)
 - **SEW** - Seattle (covers Pacific waters)
 

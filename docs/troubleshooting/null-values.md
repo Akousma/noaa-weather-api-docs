@@ -107,12 +107,12 @@ Each observation includes a `qualityControl` flag:
 | `S` | Screened - passed QC levels 1 and 2 | ✅ Use the data |
 | `C` | Coarse pass - passed QC level 1 | ✅ Use with caution |
 | `G` | Subjective good - manually accepted | ✅ Use the data |
-| `Q` | Questioned - passed level 1, failed level 2 or 3 | ⚠️ Use only if necessary |
+| `Q` | Questioned - passed level 1, failed level 2 or 3 | ❌ Skip |
 | `X` | Rejected/erroneous - failed level 1 | ❌ Don't use |
 | `B` | Subjective bad - manually rejected | ❌ Don't use |
-| `Z` | Preliminary - no QC applied yet | ⚠️ Unchecked |
+| `Z` | Preliminary - no QC applied yet | ❌ Skip until QC runs |
 
-See [Current Conditions](../current-conditions.md#quality-control-codes) for the full list, including `T`.
+The check below accepts only the ✅ flags. See [Current Conditions](../current-conditions.md#quality-control-codes) for the full list, including `T`.
 
 ### Check Quality Before Using
 ```python
