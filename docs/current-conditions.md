@@ -48,7 +48,7 @@ https://api.weather.gov/stations/KRDU
 
 ### Endpoint
 ```
-GET /gridpoints/{office}/{gridX},{gridY}/stations
+GET /gridpoints/{office}/{x},{y}/stations
 ```
 
 ### Example Request

@@ -4,6 +4,10 @@ sidebar_position: 6
 
 # Slow or Timeout Errors
 
+:::note
+Every request needs a `User-Agent` header, or the API rejects it with 403 Forbidden. Short snippets on this page pass it as `headers`, meaning `headers = {"User-Agent": "(myweatherapp.com, contact@example.com)"}`; see [Getting Started](../getting-started.md#required-user-agent-header) for the format.
+:::
+
 ## Problem
 
 Requests are timing out or taking too long:
@@ -23,13 +27,13 @@ requests.exceptions.ConnectTimeout: ...
 **Problem:** Request waits forever
 ```python
 # ❌ BAD - will hang indefinitely
-response = requests.get(url)
+response = requests.get(url, headers=headers)
 ```
 
 **Solution:** Always set a timeout
 ```python
 # ✅ GOOD - fails after 10 seconds
-response = requests.get(url, timeout=10)
+response = requests.get(url, headers=headers, timeout=10)
 ```
 
 ### 2. Timeout Too Short
@@ -37,13 +41,13 @@ response = requests.get(url, timeout=10)
 **Problem:** Timeout set too aggressively
 ```python
 # ❌ TOO SHORT - API needs time to respond
-response = requests.get(url, timeout=1)
+response = requests.get(url, headers=headers, timeout=1)
 ```
 
 **Solution:** Use reasonable timeout (10+ seconds)
 ```python
 # ✅ GOOD - gives API reasonable time
-response = requests.get(url, timeout=10)
+response = requests.get(url, headers=headers, timeout=10)
 ```
 
 ### 3. Network Issues
@@ -58,10 +62,11 @@ import requests
 def test_connection_speed():
     """Test network speed to API."""
     url = "https://api.weather.gov"
+    headers = {"User-Agent": "(myweatherapp.com, contact@example.com)"}
     
     start = time.time()
     try:
-        response = requests.get(url, timeout=30)
+        response = requests.get(url, headers=headers, timeout=30)
         elapsed = time.time() - start
         
         print(f"Connection time: {elapsed:.2f}s")

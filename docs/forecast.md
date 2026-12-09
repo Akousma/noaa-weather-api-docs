@@ -23,7 +23,7 @@ Both cover approximately 7 days into the future and are updated several times da
 
 ### Endpoint
 ```
-GET /gridpoints/{office}/{gridX},{gridY}/forecast
+GET /gridpoints/{office}/{x},{y}/forecast
 ```
 
 ### Getting the URL
@@ -126,7 +126,7 @@ curl -H "User-Agent: (myweatherapp.com, contact@example.com)" \
 
 ### Endpoint
 ```
-GET /gridpoints/{office}/{gridX},{gridY}/forecast/hourly
+GET /gridpoints/{office}/{x},{y}/forecast/hourly
 ```
 
 ### Getting the URL

@@ -127,10 +127,12 @@ If you've used APIs like OpenWeatherMap, here are the main differences:
 Here's what a simple request looks like:
 ```bash
 # Step 1: Convert coordinates to forecast grid
-curl "https://api.weather.gov/points/35.9940,-78.8986"
+curl -H "User-Agent: (myweatherapp.com, contact@example.com)" \
+  "https://api.weather.gov/points/35.9940,-78.8986"
 
 # Step 2: Use the forecast URL from the response
-curl "https://api.weather.gov/gridpoints/RAH/73,57/forecast"
+curl -H "User-Agent: (myweatherapp.com, contact@example.com)" \
+  "https://api.weather.gov/gridpoints/RAH/73,57/forecast"
 ```
 
 This returns a 7-day forecast for Durham, North Carolina.

@@ -6,6 +6,10 @@ sidebar_position: 7
 
 Use this decision tree to identify and solve your NOAA API issue.
 
+:::note
+Every request needs a `User-Agent` header, or the API rejects it with 403 Forbidden. Short snippets on this page pass it as `headers`, meaning `headers = {"User-Agent": "(myweatherapp.com, contact@example.com)"}`; see [Getting Started](../getting-started.md#required-user-agent-header) for the format.
+:::
+
 ## 🔍 Start Here
 ```mermaid
 graph TD
@@ -49,11 +53,14 @@ def basic_diagnostic():
     print("🔍 NOAA API Diagnostic Test\n")
     print("="*50)
     
+    headers = {"User-Agent": "(myweatherapp.com, contact@example.com)"}
+
     # Test 1: Can we reach the API?
     print("\n1. Testing API connectivity...")
     try:
         response = requests.get(
             "https://api.weather.gov",
+            headers=headers,
             timeout=10
         )
         print("   ✅ Can reach API")
@@ -64,7 +71,6 @@ def basic_diagnostic():
     
     # Test 2: Is User-Agent set?
     print("\n2. Testing User-Agent header...")
-    headers = {"User-Agent": "(myweatherapp.com, contact@example.com)"}
     try:
         response = requests.get(
             "https://api.weather.gov/points/39.7456,-97.0892",
@@ -242,7 +248,7 @@ if not ((24 <= lat <= 72) and (-180 <= lon <= -65)):
 **Fix:**
 ```python
 # Add timeout (10 seconds)
-response = requests.get(url, timeout=10)
+response = requests.get(url, headers=headers, timeout=10)
 ```
 
 [→ Full Timeout Guide](./slow-requests.md)
@@ -298,6 +304,7 @@ print(f"Timeout: {os.environ.get('TIMEOUT', 'not set')}")
 # Test from production
 response = requests.get(
     "https://api.weather.gov",
+    headers={"User-Agent": os.environ["USER_AGENT"]},  # KeyError if unset
     timeout=10
 )
 print(f"Can reach API: {response.status_code}")
@@ -339,7 +346,7 @@ def run_full_diagnostic(lat=39.7456, lon=-97.0892):
     # Test 2: Can reach API domain
     print("\n[2/7] Testing API domain...")
     try:
-        response = requests.get("https://api.weather.gov", timeout=10)
+        response = requests.get("https://api.weather.gov", headers=headers, timeout=10)
         print("      ✅ Can reach api.weather.gov")
     except:
         print("      ❌ Cannot reach api.weather.gov")
