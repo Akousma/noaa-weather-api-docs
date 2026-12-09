@@ -67,8 +67,11 @@ When unsure, use the lower severity and say why.
     confirm under "Not verified" in the report. Don't count these as
     findings, and don't leave them out silently.
 - The spec's parameter names may differ from the placeholders the docs use.
-  Compare the structure of the path, and treat a naming difference alone as
-  **Style**.
+  Compare the structure of the path, not the placeholder names. A
+  placeholder that matches the canonical form in site-config.md is not a
+  finding, even when the spec names it differently (for example `{office}`
+  where the spec has `{wfo}`). On a path site-config.md doesn't list, treat
+  a naming difference alone as **Style**.
 - Required headers come from site-config.md, not the spec. A sample that
   calls the API without a required header (such as User-Agent) is **Broken**,
   unless it leaves the header out on purpose and says so in a comment or the
