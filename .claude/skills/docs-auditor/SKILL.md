@@ -31,5 +31,8 @@ reports what it finds. It only reports; it never edits files.
   Columns: location (file:line, or page URL and section heading), check,
   issue, suggested fix.
 - In live mode, say that frontmatter and MDX were not checked directly.
+- After the tables, add "Not verified": anything a check couldn't confirm
+  (for example spec parameters you couldn't look up), with the reason.
+  Write "None" if empty.
 - End with one line giving the count per severity.
 - If a severity has no findings, say so instead of omitting it.

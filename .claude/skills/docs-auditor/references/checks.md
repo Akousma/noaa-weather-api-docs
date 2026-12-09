@@ -44,9 +44,28 @@ When unsure, use the lower severity and say why.
 
 ## 4. Code samples against the API specification
 
-- Fetch the OpenAPI spec named in site-config.md once. Check that every
-  endpoint path and query parameter used in a code sample exists in it.
-  A path or parameter the spec doesn't have is **Broken**.
+- Check that every endpoint path and query parameter used in a code sample
+  exists in the OpenAPI spec named in site-config.md. A path or parameter
+  the spec doesn't have is **Broken**.
+- The spec is about 120 KB of JSON on a single line, too large to read in
+  one fetch: the end, where `components.parameters` defines the parameter
+  names, gets cut off. Line-based search doesn't help either. Look things up
+  instead of reading the file:
+  - **With a shell:** download it once to a temporary file
+    (`curl -s <spec URL> -o <tmp>/openapi.json`) and query it with jq.
+    Most parameters are `$ref`s, so resolve them to names:
+    ```
+    jq -r '.paths | keys[]' openapi.json
+    jq -r --arg p "/alerts/active" '. as $s | $s.paths[$p].get.parameters[]
+      | if has("$ref") then $s.components.parameters[."$ref"
+      | ltrimstr("#/components/parameters/")].name else .name end' openapi.json
+    ```
+  - **Without a shell:** fetch the spec once and ask the fetch for the list
+    of paths and, for each path, its parameter names. If the result says the
+    content was cut off, or a `$ref` can't be resolved, check what you can.
+  - Either way, never guess. List every path or parameter you couldn't
+    confirm under "Not verified" in the report. Don't count these as
+    findings, and don't leave them out silently.
 - The spec's parameter names may differ from the placeholders the docs use.
   Compare the structure of the path, and treat a naming difference alone as
   **Style**.
