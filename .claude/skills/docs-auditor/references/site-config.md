@@ -22,11 +22,13 @@ site, replace this file and leave SKILL.md and checks.md unchanged.
 
 Every request to the API must include:
 
-- `User-Agent`: identifies the application and a contact, for example
-  `User-Agent: (myweatherapp.com, contact@example.com)`. The API
+- `User-Agent`: identifies the application and a contact. The API
   rejects requests without it.
 
-A code sample that calls the API without this header is Broken.
+Standard value for code samples: `(myweatherapp.com, contact@example.com)`
+
+A code sample that calls the API without this header is Broken. One that
+sets a different value is Inconsistent.
 
 ## Canonical endpoint forms
 

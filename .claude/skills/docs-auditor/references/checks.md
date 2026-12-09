@@ -71,6 +71,16 @@ When unsure, use the lower severity and say why.
   **Style**.
 - Required headers come from site-config.md, not the spec. A sample that
   calls the API without a required header (such as User-Agent) is **Broken**.
+- A sample that calls the API must use the standard User-Agent value from
+  site-config.md, exactly. A different value is **Inconsistent**. This
+  covers every way a sample sets it: a curl `-H` flag, a headers dict, a
+  `USER_AGENT` constant, a session, or a client constructor. It does not
+  cover text that explains the format, such as a format template or a list
+  of good and bad examples; those are meant to differ.
+- A sample that passes a `headers` variable (or a session) it doesn't define
+  counts as sending the User-Agent only if the same page defines it in an
+  earlier snippet or has a note saying what it holds. Otherwise report it as
+  **Style**: the reader can't tell what to pass.
 - A sample that contradicts the text around it, for example by using a
   parameter the text calls deprecated, is **Inconsistent**.
 
