@@ -244,7 +244,7 @@ def is_valid_observation(value_obj):
         return False
     
     qc = value_obj.get('qualityControl', 'Z')
-    return qc in ['V', 'C']  # Valid or Coarse pass
+    return qc in ['V', 'S', 'C', 'G']  # Verified, Screened, Coarse pass, Subjective good
 
 # Usage
 temp_obj = obs['properties']['temperature']

@@ -440,13 +440,19 @@ Each measurement includes a `qualityControl` field:
 
 | Code | Meaning |
 |------|---------|
-| `V` | Valid - Passed all QC checks |
-| `C` | Coarse pass - Passed basic checks |
-| `S` | Suspect - Questionable value |
-| `E` | Erroneous - Failed QC |
-| `Z` | Not checked |
+| `V` | Verified - passed QC levels 1, 2 and 3 |
+| `S` | Screened - passed QC levels 1 and 2 |
+| `C` | Coarse pass - passed QC level 1 |
+| `G` | Subjective good - manually accepted |
+| `Q` | Questioned - passed level 1, failed level 2 or 3 |
+| `X` | Rejected/erroneous - failed level 1 |
+| `B` | Subjective bad - manually rejected |
+| `Z` | Preliminary - no QC applied yet |
+| `T` | Virtual temperature could not be calculated; QC-passing air temperature returned instead |
 
-**For most applications, use values with `V` or `C` quality control.**
+Level 1 checks that a value is within valid limits, level 2 checks it against the station's other values and its recent history, and level 3 checks it against nearby stations. These are the [MADIS quality control flags](https://madis.ncep.noaa.gov/madis_sfc_qc_notes.shtml).
+
+**For most applications, use values with `V`, `S`, `C` or `G` quality control.**
 
 ## Null Values
 

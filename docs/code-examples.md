@@ -542,6 +542,7 @@ app = Flask(__name__)
 USER_AGENT = "(myweatherapp.com, contact@example.com)"
 headers = {"User-Agent": USER_AGENT}
 
+# Flask route syntax for this app's own URL, not a NOAA endpoint
 @app.route('/weather/<lat>,<lon>')
 def get_weather(lat, lon):
     """Get complete weather data for a location."""

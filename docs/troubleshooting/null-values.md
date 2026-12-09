@@ -4,6 +4,10 @@ sidebar_position: 4
 
 # Null or Missing Values
 
+:::note
+Every request needs a `User-Agent` header, or the API rejects it with 403 Forbidden. Short snippets on this page pass it as `headers`, meaning `headers = {"User-Agent": "(myweatherapp.com, contact@example.com)"}`; see [Getting Started](../getting-started.md#required-user-agent-header) for the format.
+:::
+
 ## Problem
 
 API returns data but some fields are `null`:
@@ -96,11 +100,16 @@ Each observation includes a `qualityControl` flag:
 
 | Flag | Meaning | Action |
 |------|---------|--------|
-| `V` | Valid - passed all checks | ✅ Use the data |
-| `C` | Coarse pass - basic checks | ✅ Use with caution |
-| `S` | Suspect - questionable | ⚠️ Use only if necessary |
-| `E` | Error - failed checks | ❌ Don't use |
-| `Z` | Missing - no data | ❌ Value is null |
+| `V` | Verified - passed QC levels 1, 2 and 3 | ✅ Use the data |
+| `S` | Screened - passed QC levels 1 and 2 | ✅ Use the data |
+| `C` | Coarse pass - passed QC level 1 | ✅ Use with caution |
+| `G` | Subjective good - manually accepted | ✅ Use the data |
+| `Q` | Questioned - passed level 1, failed level 2 or 3 | ⚠️ Use only if necessary |
+| `X` | Rejected/erroneous - failed level 1 | ❌ Don't use |
+| `B` | Subjective bad - manually rejected | ❌ Don't use |
+| `Z` | Preliminary - no QC applied yet | ⚠️ Unchecked |
+
+See [Current Conditions](../current-conditions.md#quality-control-codes) for the full list, including `T`.
 
 ### Check Quality Before Using
 ```python
@@ -120,8 +129,8 @@ def is_valid_observation(obs_value):
     # Check quality control flag
     qc = obs_value.get('qualityControl', 'Z')
     
-    # Accept Valid or Coarse pass
-    return qc in ['V', 'C']
+    # Accept values that passed QC: Verified, Screened, Coarse pass, Subjective good
+    return qc in ['V', 'S', 'C', 'G']
 
 # Usage
 temp_data = obs['properties']['temperature']
@@ -143,10 +152,11 @@ Often null when winds are steady (no gusts):
 wind_speed = obs['properties']['windSpeed']['value']
 wind_gust = obs['properties']['windGust']['value']
 
+# The API reports wind speed in km/h
 if wind_gust is not None:
-    print(f"Wind: {wind_speed} mph, gusts to {wind_gust} mph")
+    print(f"Wind: {wind_speed} km/h, gusts to {wind_gust} km/h")
 else:
-    print(f"Wind: {wind_speed} mph")
+    print(f"Wind: {wind_speed} km/h")
 ```
 
 ### Wind Chill / Heat Index
@@ -306,7 +316,7 @@ print(f"Wind: {format_observation_value(obs['windSpeed'], ' mph', kmh_to_mph)}")
 Output:
 ```
 Temperature: 72.5°F
-Humidity: 55%
+Humidity: 55.0%
 Wind: N/A
 ```
 

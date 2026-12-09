@@ -30,7 +30,7 @@ All data is provided by the National Weather Service, the authoritative source f
 
 **It's completely free:**
 - No API key required
-- No rate limits for reasonable use
+- No published rate limits (abuse limits exist, but normal use won't hit them)
 - No registration needed
 
 **It's authoritative:**
