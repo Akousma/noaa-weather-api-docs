@@ -47,18 +47,33 @@ When unsure, use the lower severity and say why.
 - Check that every endpoint path and query parameter used in a code sample
   exists in the OpenAPI spec named in site-config.md. A path or parameter
   the spec doesn't have is **Broken**.
+- Also check API URLs that appear in sample responses or prose, such as
+  icon URLs, since readers may copy them. A path or parameter there that
+  the spec doesn't have is **Style**. If the spec lists the path with no
+  parameters, a query parameter on it is not in the spec: report it rather
+  than listing it under "Not verified".
+  URLs that serve as identifiers, such as the `type` in an error response
+  (`https://api.weather.gov/problems/DataUnavailable`), are not endpoints:
+  don't check them.
+- A request to the bare API base URL in site-config.md, with no path (such
+  as `https://api.weather.gov` or `https://api.weather.gov/`), is a
+  connectivity check, not an endpoint. Don't report it, and don't list it
+  under "Not verified".
 - The spec is about 120 KB of JSON on a single line, too large to read in
   one fetch: the end, where `components.parameters` defines the parameter
   names, gets cut off. Line-based search doesn't help either. Look things up
   instead of reading the file:
-  - **With a shell:** download it once to a temporary file
-    (`curl -s <spec URL> -o <tmp>/openapi.json`) and query it with jq.
+  - **With a shell:** download it once to a temporary file and query it
+    with jq. The docs-auditor agent may run only this exact command, which
+    the project's permission rules allow:
+    `curl -s -o /tmp/noaa-openapi.json https://api.weather.gov/openapi.json`.
+    For another site, use `curl -s -o <tmp file> <spec URL>`.
     Most parameters are `$ref`s, so resolve them to names:
     ```
-    jq -r '.paths | keys[]' openapi.json
+    jq -r '.paths | keys[]' /tmp/noaa-openapi.json
     jq -r --arg p "/alerts/active" '. as $s | $s.paths[$p].get.parameters[]
       | if has("$ref") then $s.components.parameters[."$ref"
-      | ltrimstr("#/components/parameters/")].name else .name end' openapi.json
+      | ltrimstr("#/components/parameters/")].name else .name end' /tmp/noaa-openapi.json
     ```
   - **Without a shell:** fetch the spec once and ask the fetch for the list
     of paths and, for each path, its parameter names. If the result says the
@@ -67,8 +82,11 @@ When unsure, use the lower severity and say why.
     confirm under "Not verified" in the report. Don't count these as
     findings, and don't leave them out silently.
 - The spec's parameter names may differ from the placeholders the docs use.
-  Compare the structure of the path, and treat a naming difference alone as
-  **Style**.
+  Compare the structure of the path, not the placeholder names. A
+  placeholder that matches the canonical form in site-config.md is not a
+  finding, even when the spec names it differently (for example `{office}`
+  where the spec has `{wfo}`). On a path site-config.md doesn't list, treat
+  a naming difference alone as **Style**.
 - Required headers come from site-config.md, not the spec. A sample that
   calls the API without a required header (such as User-Agent) is **Broken**,
   unless it leaves the header out on purpose and says so in a comment or the
