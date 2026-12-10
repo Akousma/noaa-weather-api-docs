@@ -402,7 +402,15 @@ The API's OpenAPI specification marks the `/icons` endpoints as deprecated and d
 - `rain` - Rain
 - `snow` - Snow
 - `tsra` - Thunderstorm
-- And many more...
+- And many more, such as `fzra` (freezing rain), `rain_showers` and `wind_sct` (partly cloudy and windy). `GET /icons` lists every code with a description; the spec marks it as deprecated, but it still works.
+
+A code can end with a comma and a number: the chance of precipitation, rounded to the nearest 10%. For example, `rain,80` means rain with an 80% chance.
+
+If the forecast changes during the period, the URL has two codes, one for each part:
+```
+https://api.weather.gov/icons/land/day/rain,50/tsra_sct,30?size=medium
+```
+This is the icon for "Chance Light Rain then Chance Showers And Thunderstorms".
 
 ## Forecast Updates
 
