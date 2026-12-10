@@ -389,6 +389,10 @@ https://api.weather.gov/icons/land/day/sct?size=medium
 - `medium` - Medium icon (default)
 - `large` - Large icon
 
+:::note
+The API's OpenAPI specification marks the `/icons` endpoints as deprecated and doesn't list the `size` option, but the API still returns icon URLs ending in `?size=medium` and accepts `small` and `large`. Use the icon URL from the response rather than building your own, so your app keeps working if this changes.
+:::
+
 **Icon codes** (in URL):
 - `skc` - Clear
 - `few` - Few clouds
